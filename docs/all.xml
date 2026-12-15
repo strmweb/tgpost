@@ -4,81 +4,91 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов</description>
-    <lastBuildDate>Tue, 15 Dec 2026 23:37:07 +0000</lastBuildDate>
-    <item>
-      <title>[УП] Українська правда</title>
-      <link>https://www.pravda.com.ua/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] Публікації</title>
-      <link>https://www.pravda.com.ua/articles/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/articles/</guid>
-    </item>
-    <item>
-      <title>[УП] Інтерв'ю</title>
-      <link>https://www.pravda.com.ua/interview/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/interview/</guid>
-    </item>
-    <item>
-      <title>[УП] Подкасти</title>
-      <link>https://www.pravda.com.ua/podcasts/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/podcasts/</guid>
-    </item>
-    <item>
-      <title>[УП] Спецпроєкти</title>
-      <link>https://www.pravda.com.ua/projects/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/projects/</guid>
-    </item>
-    <item>
-      <title>[УП] Економічна правда</title>
-      <link>https://www.epravda.com.ua/</link>
-      <guid isPermaLink="true">https://www.epravda.com.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] Європейська правда</title>
-      <link>https://www.eurointegration.com.ua/</link>
-      <guid isPermaLink="true">https://www.eurointegration.com.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] Технології</title>
-      <link>https://mezha.ua/</link>
-      <guid isPermaLink="true">https://mezha.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] Оборонка</title>
-      <link>https://oboronka.mezha.ua/</link>
-      <guid isPermaLink="true">https://oboronka.mezha.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] Історична правда</title>
-      <link>https://www.istpravda.com.ua/</link>
-      <guid isPermaLink="true">https://www.istpravda.com.ua/</guid>
-    </item>
-    <item>
-      <title>[УП] УПxMEGOGO</title>
-      <link>https://www.pravda.com.ua/paywall/megogo/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/paywall/megogo/</guid>
-    </item>
-    <item>
-      <title>[УП] Ветерани</title>
-      <link>https://www.pravda.com.ua/projects/2025/11/28/8009446/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2025/11/28/8009446/</guid>
-    </item>
+    <lastBuildDate>Tue, 15 Dec 2026 23:45:57 +0000</lastBuildDate>
     <item>
       <title>[УП] Допомога ЗСУ</title>
       <link>https://www.pravda.com.ua/cdn/cd1/pickup/</link>
       <guid isPermaLink="true">https://www.pravda.com.ua/cdn/cd1/pickup/</guid>
+      <description>&lt;p&gt;&lt;img src="https://www.pravda.com.ua/cdn/cd1/pickup/img/og1.png" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Зараз ми продовжуємо збір на техніку для ЗСУ. Потреба в машинах постійна, адже техніка виходить з ладу регулярно, що вимагає її оновлення.&lt;/p&gt;
+&lt;p&gt;Ми звертаємося не лише по фінансову підтримку — ви можете передати військовим власні транспортні засоби (мікроавтобуси, джипи, пікапи).&lt;/p&gt;
+&lt;p&gt;Всі транспортні засоби передаємо військовим лише по актах приймання-передачі, в яких вказана конкретна в\ч, ПІБ, та звання бійця, що прийняв техніку в експлуатацію.&lt;/p&gt;
+&lt;p&gt;Якщо у вас є бажання безпосередньо передати власний автомобіль військовим з нашою участю або без неї — це теж можливо. Звертайтесь, будь ласка: [email protected] , фейсбук Дмитра Рясного або Михайла Ткача .&lt;/p&gt;
+&lt;p&gt;Ми журналісти «Української правди» Михайло Ткач та Дмитро Рясний.&lt;/p&gt;
+&lt;p&gt;До п&amp;#x27;ятої години ранку 24 лютого кожен з нас займався своєю професійною діяльністю. Втім після першого удару окупанта по наших мирних містах ми відчули, що задля перемоги України просто добре робити свою роботу недостатньо.&lt;/p&gt;
+&lt;p&gt;До волонтерства на користь ЗСУ ми прийшли різними шляхами, але у певний момент вирішили об’єднати свої зусилля, аби бути максимально ефективними у тому, що робимо.&lt;/p&gt;
+&lt;p&gt;Однією із найбільш затребуваних потреб армії протягом всієї війни є автомобілі. Завдяки ним військові не лише можуть швидко і якісно виконувати свою роботу зі знищення ворога, а й бути мобільними настільки, щоб залишатися живими самим й мати змогу евакуювати поранених побратимів.&lt;/p&gt;</description>
+      <enclosure url="https://www.pravda.com.ua/cdn/cd1/pickup/img/og1.png" type="image/jpeg" />
     </item>
     <item>
       <title>[УП] російсько-українська війна</title>
       <link>https://www.pravda.com.ua/tags/67850e07ed31c/</link>
       <guid isPermaLink="true">https://www.pravda.com.ua/tags/67850e07ed31c/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/8/d/977677/8d127c9b9e283b8722abd57b1b225ec5.jpeg?w=770&amp;amp;q=90" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Використання матеріалів сайту лише за умови посилання (для інтернет-видань - гіперпосилання) на &amp;quot;Українську правду&amp;quot; не нижче третього абзацу.&lt;/p&gt;
+&lt;p&gt;Будь-яке копіювання, публікація, передрук чи наступне поширення інформації, що містить посилання на &amp;quot; Інтерфакс-Україна &amp;quot;, суворо забороняється.&lt;/p&gt;
+&lt;p&gt;Матеріали з плашкою PROMOTED та ПОЗИЦІЯ є рекламними та публікуються на правах реклами. Редакція може не поділяти погляди, висловлені в цих матеріалах. Матеріали з плашками СПЕЦПРОЄКТ та ЗА ПІДТРИМКИ також є рекламними, проте редакція бере участь у підготовці цього контенту і поділяє думки, висловлені в цих матеріалах.&lt;/p&gt;
+&lt;p&gt;Редакція не несе відповідальності за факти та оціночні судження, оприлюднені у рекламних матеріалах. Згідно з українським законодавством відповідальність за зміст реклами несе рекламодавець.&lt;/p&gt;
+&lt;p&gt;Засновник проекту: Георгій Гонгадзе, Головний редактор: Севгіль Мусаєва , Редактор-засновник: Олена Притула , E-mail редакції: [email protected]&lt;/p&gt;
+&lt;p&gt;Cуб&amp;#x27;єкт у сфері онлайн-медіа; ідентифікатор медіа - R40-02280.&lt;/p&gt;
+&lt;p&gt;Адреса: 01032, м. Київ, вул. Жилянська, 48, 50А. Телефон: +380 95 641 22 07&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/8/d/977677/8d127c9b9e283b8722abd57b1b225ec5.jpeg?w=770&amp;q=90" type="image/jpeg" />
     </item>
     <item>
       <title>[УП] 140 років енергії: як Westinghouse розвиває "мирний атом"</title>
       <link>https://www.pravda.com.ua/projects/2026/04/29/8032308/</link>
       <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/29/8032308/</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn.prod.website-files.com/69de13f30bf75b275446d024/69f1b38a1df7dd6e3690fb76_1200.png" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn.prod.website-files.com/69de13f30bf75b275446d024/69f1b38a1df7dd6e3690fb76_1200.png" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[УП] Локомотиви економіки воєнного часу – хто вони</title>
+      <link>https://www.pravda.com.ua/projects/2026/04/28/8030582/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/28/8030582/</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn.prod.website-files.com/69e095756da9778283c745d0/69e2009ae0fdbdc7b895d4ba_1200.png" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn.prod.website-files.com/69e095756da9778283c745d0/69e2009ae0fdbdc7b895d4ba_1200.png" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[УП] Як Київ переосмислює себе: простори, що змінили своє призначення</title>
+      <link>https://www.pravda.com.ua/projects/2026/04/20/8030919/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/20/8030919/</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn.prod.website-files.com/69d7a94560acd91d6f4f91ed/69ddfc367d8e4a951510d668_kyiv_sm.png" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn.prod.website-files.com/69d7a94560acd91d6f4f91ed/69ddfc367d8e4a951510d668_kyiv_sm.png" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[УП] Як міжнародні партнери забезпечують життєво необхідні послуги в прифронтових громадах</title>
+      <link>https://www.pravda.com.ua/projects/2026/04/10/8029573/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/10/8029573/</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn.prod.website-files.com/69ce67e2c2f3227083f6c510/69d8a7e4840be448d5d176c0_1200.png" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn.prod.website-files.com/69ce67e2c2f3227083f6c510/69d8a7e4840be448d5d176c0_1200.png" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[УП] Жодного випадку смерті у реанімобілі: як працює медична евакуація MOAS для найтяжчих бійців</title>
+      <link>https://www.pravda.com.ua/projects/2026/04/07/8028960/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/07/8028960/</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn.prod.website-files.com/69cd1309899f2421384487c4/69d39786d5bd903d6766dfdf_1200.png" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn.prod.website-files.com/69cd1309899f2421384487c4/69d39786d5bd903d6766dfdf_1200.png" type="image/jpeg" />
+    </item>
+    <item>
+      <title>[УП] Увійти або зареєструватися</title>
+      <link>https://www.pravda.com.ua/paywall/google/login/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/paywall/google/login/</guid>
+      <description>&lt;p&gt;Швидкий вхід, якщо ви вже авторизовані на УП/ЕП&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>[УП] Забули пароль?</title>
+      <link>https://www.pravda.com.ua/paywall/password/reset/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/paywall/password/reset/</guid>
+      <description>&lt;p&gt;Продовжуючи я погоджуюсь з публічною офертою та правилами користування .&lt;/p&gt;
+&lt;p&gt;Маєте запитання? Напишіть нам — [email protected]&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>[УП] Ще не маєте підписки?</title>
+      <link>https://www.pravda.com.ua/paywall/register/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/paywall/register/</guid>
+      <description>&lt;p&gt;Email потрібен для керування підпискою.&lt;/p&gt;
+&lt;p&gt;Продовжуючи я погоджуюсь з публічною офертою та правилами користування .&lt;/p&gt;
+&lt;p&gt;Маєте запитання? Напишіть нам — [email protected]&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
