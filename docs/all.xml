@@ -4,6 +4,81 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов</description>
-    <lastBuildDate>Tue, 15 Dec 2026 23:05:43 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 23:37:07 +0000</lastBuildDate>
+    <item>
+      <title>[УП] Українська правда</title>
+      <link>https://www.pravda.com.ua/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] Публікації</title>
+      <link>https://www.pravda.com.ua/articles/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/articles/</guid>
+    </item>
+    <item>
+      <title>[УП] Інтерв'ю</title>
+      <link>https://www.pravda.com.ua/interview/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/interview/</guid>
+    </item>
+    <item>
+      <title>[УП] Подкасти</title>
+      <link>https://www.pravda.com.ua/podcasts/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/podcasts/</guid>
+    </item>
+    <item>
+      <title>[УП] Спецпроєкти</title>
+      <link>https://www.pravda.com.ua/projects/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/</guid>
+    </item>
+    <item>
+      <title>[УП] Економічна правда</title>
+      <link>https://www.epravda.com.ua/</link>
+      <guid isPermaLink="true">https://www.epravda.com.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] Європейська правда</title>
+      <link>https://www.eurointegration.com.ua/</link>
+      <guid isPermaLink="true">https://www.eurointegration.com.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] Технології</title>
+      <link>https://mezha.ua/</link>
+      <guid isPermaLink="true">https://mezha.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] Оборонка</title>
+      <link>https://oboronka.mezha.ua/</link>
+      <guid isPermaLink="true">https://oboronka.mezha.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] Історична правда</title>
+      <link>https://www.istpravda.com.ua/</link>
+      <guid isPermaLink="true">https://www.istpravda.com.ua/</guid>
+    </item>
+    <item>
+      <title>[УП] УПxMEGOGO</title>
+      <link>https://www.pravda.com.ua/paywall/megogo/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/paywall/megogo/</guid>
+    </item>
+    <item>
+      <title>[УП] Ветерани</title>
+      <link>https://www.pravda.com.ua/projects/2025/11/28/8009446/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2025/11/28/8009446/</guid>
+    </item>
+    <item>
+      <title>[УП] Допомога ЗСУ</title>
+      <link>https://www.pravda.com.ua/cdn/cd1/pickup/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/cdn/cd1/pickup/</guid>
+    </item>
+    <item>
+      <title>[УП] російсько-українська війна</title>
+      <link>https://www.pravda.com.ua/tags/67850e07ed31c/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/tags/67850e07ed31c/</guid>
+    </item>
+    <item>
+      <title>[УП] 140 років енергії: як Westinghouse розвиває "мирний атом"</title>
+      <link>https://www.pravda.com.ua/projects/2026/04/29/8032308/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/projects/2026/04/29/8032308/</guid>
+    </item>
   </channel>
 </rss>
