@@ -14,6 +14,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 DATE_RE = re.compile(r"\b(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2})\b")
+TIME_ONLY_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+ARTICLE_PATH_RE = re.compile(r"/(?:news|publications|articles|columns)/\d{4}/\d{2}/\d{2}/[^/?#]+/?$", re.I)
 KYIV_TZ = datetime.timezone(datetime.timedelta(hours=2))
 
 
@@ -25,14 +27,45 @@ def parse_dt(date_str: str, time_str: str) -> datetime.datetime | None:
         return None
 
 
+def parse_today_time(time_str: str) -> datetime.datetime | None:
+    try:
+        now_kyiv = datetime.datetime.now(KYIV_TZ)
+        hh, mm = map(int, time_str.split(":"))
+        dt = now_kyiv.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if dt > now_kyiv + datetime.timedelta(minutes=5):
+            dt -= datetime.timedelta(days=1)
+        return dt
+    except Exception:
+        return None
+
+
+def is_junk_text(text: str) -> bool:
+    low = text.lower().strip()
+    junk_starts = (
+        "ваша підписка",
+        "ваша подписка",
+        "оформіть підписку",
+        "оформите подписку",
+        "використання матеріалів",
+        "использование материалов",
+        "будь-яке копіювання",
+        "любое копирование",
+        "читайте також",
+        "читайте также",
+        "підписуйтесь",
+        "подписывайтесь",
+        "джерело:",
+        "источник:",
+    )
+    return any(low.startswith(prefix) for prefix in junk_starts)
+
+
 def fetch_article_content(article_url: str) -> tuple[str, str | None]:
-    """Возвращает (html_описание_с_текстом_и_фото, url_картинки)."""
     try:
         resp = requests.get(article_url, headers=HEADERS, timeout=20)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
 
-        # 1. Ищем картинку статьи
         img_url = None
         og_img = soup.find("meta", property="og:image")
         if og_img and og_img.get("content"):
@@ -43,18 +76,17 @@ def fetch_article_content(article_url: str) -> tuple[str, str | None]:
         if not img_url:
             for img in container.find_all("img", src=True):
                 src = img["src"].strip()
-                if src.startswith("data:") or any(bad in src.lower() for bad in ("logo", "icon", "svg", "avatar", "banner")):
+                if src.startswith("data:") or any(
+                    bad in src.lower() for bad in ("logo", "icon", "svg", "avatar", "banner", "ad", "promo")
+                ):
                     continue
                 img_url = urljoin(article_url, src)
                 break
 
-        # 2. Собираем абзацы текста статьи
         paragraphs = []
         for p in container.find_all("p"):
             txt = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
-            if len(txt) < 35:
-                continue
-            if txt.lower().startswith(("читайте також", "читайте также", "підписуйтесь", "подписывайтесь", "джерело:", "источник:")):
+            if len(txt) < 35 or is_junk_text(txt):
                 continue
             if txt not in paragraphs:
                 paragraphs.append(txt)
@@ -72,7 +104,32 @@ def fetch_article_content(article_url: str) -> tuple[str, str | None]:
         return "", None
 
 
-def extract_items(source_cfg: dict, limit: int = 10):
+def looks_like_news_link(a_tag, full_url: str, base_netloc: str, base_path: str) -> bool:
+    parsed = urlparse(full_url)
+    if parsed.netloc and base_netloc and parsed.netloc.lstrip("www.") != base_netloc.lstrip("www."):
+        return False
+
+    path = parsed.path.rstrip("/")
+    if not path or path == base_path:
+        return False
+
+    # Отсекаем верхнее меню / шапку / навигацию
+    if a_tag.find_parent(["header", "nav", "footer"]):
+        return False
+
+    # Если путь совпадает с форматом статьи /news/YYYY/MM/DD/slug — это точно новость
+    if ARTICLE_PATH_RE.search(parsed.path):
+        return True
+
+    # Для других сайтов: берём ссылки с достаточно длинным путём/слагом и не берём короткие рубрики
+    segments = [s for s in path.split("/") if s]
+    if len(segments) >= 2 and len(segments[-1]) >= 12:
+        return True
+
+    return False
+
+
+def extract_items(source_cfg: dict, limit: int = 12):
     page_url = source_cfg["url"]
     source_name = source_cfg.get("title") or urlparse(page_url).netloc
 
@@ -82,7 +139,9 @@ def extract_items(source_cfg: dict, limit: int = 10):
 
     items = []
     seen_links = set()
-    base_path = urlparse(page_url).path.rstrip("/")
+    parsed_base = urlparse(page_url)
+    base_netloc = parsed_base.netloc
+    base_path = parsed_base.path.rstrip("/")
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
@@ -90,41 +149,34 @@ def extract_items(source_cfg: dict, limit: int = 10):
             continue
 
         full_url = urljoin(page_url, href)
-        parsed_full = urlparse(full_url)
-        if parsed_full.path.rstrip("/") in ("", base_path):
-            continue
         if full_url in seen_links:
+            continue
+        if not looks_like_news_link(a, full_url, base_netloc, base_path):
             continue
 
         link_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+        if len(link_text) < 15 or is_junk_text(link_text):
+            continue
+
         box = a.find_parent(["article", "li", "div"]) or a.parent
-        raw_lines = [
-            line.strip()
-            for line in box.get_text("\n", strip=True).splitlines()
-            if line.strip()
-        ]
-        filtered = [
-            x for x in raw_lines
-            if x.lower() != "clock"
-            and not re.fullmatch(r"[\w\-]+\.(jpe?g|png|webp)", x, re.I)
-        ]
+        box_text = box.get_text(" ", strip=True) if box else ""
 
         dt_obj = None
-        for line in filtered:
-            m = DATE_RE.search(line)
-            if m:
-                dt_obj = parse_dt(m.group(1), m.group(2))
-                break
+        m_dt = DATE_RE.search(box_text)
+        if m_dt:
+            dt_obj = parse_dt(m_dt.group(1), m_dt.group(2))
+        else:
+            m_tm = TIME_ONLY_RE.search(box_text)
+            if m_tm:
+                dt_obj = parse_today_time(f"{int(m_tm.group(1)):02d}:{m_tm.group(2)}")
 
-        candidates = [x for x in filtered if not DATE_RE.fullmatch(x) and len(x) > 15]
-        title = re.sub(r"\s+", " ", candidates[0] if candidates else link_text).strip()
-        if len(title) < 12:
+        title = re.sub(r"^\s*([01]?\d|2[0-3]):[0-5]\d\s+", "", link_text).strip()
+        if len(title) < 12 or is_junk_text(title):
             continue
 
         desc_html, img_url = fetch_article_content(full_url)
         if not desc_html:
-            fallback = re.sub(r"\s+", " ", candidates[1] if len(candidates) > 1 else "").strip()
-            desc_html = f"<p>{html.escape(fallback)}</p>" if fallback and fallback != title else ""
+            continue
 
         seen_links.add(full_url)
         items.append({
