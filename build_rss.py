@@ -4,7 +4,7 @@ import html
 import json
 import os
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 import xml.etree.ElementTree as ET
 
 import requests
@@ -14,38 +14,47 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 DATE_RE = re.compile(r"\b(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2})\b")
+KYIV_TZ = datetime.timezone(datetime.timedelta(hours=2))
 
 
-def to_rfc2822(date_str: str, time_str: str) -> str:
+def parse_dt(date_str: str, time_str: str) -> datetime.datetime | None:
     try:
         dt = datetime.datetime.strptime(f"{date_str} {time_str}", "%d.%m.%Y %H:%M")
-        tz = datetime.timezone(datetime.timedelta(hours=2))
-        return email.utils.format_datetime(dt.replace(tzinfo=tz))
+        return dt.replace(tzinfo=KYIV_TZ)
     except Exception:
-        return email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
+        return None
 
 
-def extract_items(page_url: str, limit: int = 20):
+def extract_items(source_cfg: dict, limit: int = 15):
+    page_url = source_cfg["url"]
+    source_name = source_cfg.get("title") or urlparse(page_url).netloc
+
     resp = requests.get(page_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
     items = []
     seen_links = set()
+    base_path = urlparse(page_url).path.rstrip("/")
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
-        if "/news/" not in href or href.rstrip("/").endswith("/nadzvicaini-podiyi"):
+        if not href or href.startswith("#") or href.startswith("javascript:") or href.startswith("mailto:"):
             continue
 
         full_url = urljoin(page_url, href)
+        parsed_full = urlparse(full_url)
+        # Пропускаем саму страницу-раздел и внешние домены, если они не целевые
+        if parsed_full.path.rstrip("/") == base_path:
+            continue
         if full_url in seen_links:
             continue
 
-        card = a.find_parent(["article", "li", "div"]) or a.parent
+        link_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+        box = a.find_parent(["article", "li", "div"]) or a.parent
         raw_lines = [
             line.strip()
-            for line in card.get_text("\n", strip=True).splitlines()
+            for line in box.get_text("\n", strip=True).splitlines()
             if line.strip()
         ]
         filtered = [
@@ -54,23 +63,29 @@ def extract_items(page_url: str, limit: int = 20):
             and not re.fullmatch(r"[\w\-]+\.(jpe?g|png|webp)", x, re.I)
         ]
 
-        date_match = next((DATE_RE.search(x) for x in filtered if DATE_RE.search(x)), None)
-        text_candidates = [x for x in filtered if not DATE_RE.fullmatch(x) and len(x) > 15]
+        dt_obj = None
+        for line in filtered:
+            m = DATE_RE.search(line)
+            if m:
+                dt_obj = parse_dt(m.group(1), m.group(2))
+                break
 
-        title = re.sub(r"\s+", " ", text_candidates[0] if text_candidates else a.get_text(" ", strip=True)).strip()
+        candidates = [x for x in filtered if not DATE_RE.fullmatch(x) and len(x) > 15]
+        title = re.sub(r"\s+", " ", candidates[0] if candidates else link_text).strip()
         if len(title) < 8:
             continue
 
-        desc = re.sub(r"\s+", " ", text_candidates[1] if len(text_candidates) > 1 else "").strip()
+        desc = re.sub(r"\s+", " ", candidates[1] if len(candidates) > 1 else "").strip()
         if desc == title:
             desc = ""
 
         seen_links.add(full_url)
         items.append({
+            "source": source_name,
             "title": title,
             "link": full_url,
             "description": desc,
-            "pubDate": to_rfc2822(date_match.group(1), date_match.group(2)) if date_match else None,
+            "dt": dt_obj,
         })
 
         if len(items) >= limit:
@@ -79,31 +94,43 @@ def extract_items(page_url: str, limit: int = 20):
     return items
 
 
-def build_rss_xml(feed_cfg: dict, items: list, existing_xml_path: str | None = None) -> str:
+def build_combined_rss(items: list, existing_xml_path: str | None = None) -> str:
     if not items and existing_xml_path and os.path.exists(existing_xml_path):
         with open(existing_xml_path, "r", encoding="utf-8") as f:
             return f.read()
 
+    # Сортируем от самых свежих к более старым (если дата распарсилась)
+    def sort_key(it):
+        dt = it["dt"]
+        if dt is None:
+            return (0, datetime.datetime.min.replace(tzinfo=datetime.timezone.utc))
+        return (1, dt.astimezone(datetime.timezone.utc))
+
+    sorted_items = sorted(items, key=sort_key, reverse=True)[:40]
+
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
 
-    ET.SubElement(channel, "title").text = feed_cfg["title"]
-    ET.SubElement(channel, "link").text = feed_cfg["url"]
-    ET.SubElement(channel, "description").text = feed_cfg.get("description") or feed_cfg["title"]
+    ET.SubElement(channel, "title").text = "Сводная RSS-лента"
+    ET.SubElement(channel, "link").text = "https://strmweb.github.io/tgpost/all.xml"
+    ET.SubElement(channel, "description").text = "Объединённая лента новостей из всех добавленных сайтов"
     ET.SubElement(channel, "lastBuildDate").text = email.utils.format_datetime(
         datetime.datetime.now(datetime.timezone.utc)
     )
 
-    for item in items:
+    for it in sorted_items:
         el = ET.SubElement(channel, "item")
-        ET.SubElement(el, "title").text = item["title"]
-        ET.SubElement(el, "link").text = item["link"]
+        formatted_title = f"[{it['source']}] {it['title']}" if it["source"] else it["title"]
+        ET.SubElement(el, "title").text = formatted_title
+        ET.SubElement(el, "link").text = it["link"]
         guid = ET.SubElement(el, "guid", isPermaLink="true")
-        guid.text = item["link"]
-        if item["description"]:
-            ET.SubElement(el, "description").text = html.unescape(item["description"])
-        if item["pubDate"]:
-            ET.SubElement(el, "pubDate").text = item["pubDate"]
+        guid.text = it["link"]
+        if it["description"]:
+            ET.SubElement(el, "description").text = html.unescape(it["description"])
+        if it["dt"]:
+            ET.SubElement(el, "pubDate").text = email.utils.format_datetime(
+                it["dt"].astimezone(datetime.timezone.utc)
+            )
 
     ET.indent(rss, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode")
@@ -112,19 +139,27 @@ def build_rss_xml(feed_cfg: dict, items: list, existing_xml_path: str | None = N
 def main():
     os.makedirs("docs", exist_ok=True)
     with open("feeds.json", "r", encoding="utf-8") as f:
-        feeds = json.load(f)
+        sources = json.load(f)
 
-    for cfg in feeds:
-        out_path = os.path.join("docs", f"{cfg['slug']}.xml")
+    all_items = []
+    seen_global = set()
+
+    for src in sources:
         try:
-            items = extract_items(cfg["url"])
+            items = extract_items(src)
+            for it in items:
+                if it["link"] not in seen_global:
+                    seen_global.add(it["link"])
+                    all_items.append(it)
+            print(f"[OK] {src.get('url')}: {len(items)} items")
         except Exception as e:
-            print(f"[WARN] {cfg['url']}: {e}")
-            items = []
+            print(f"[WARN] {src.get('url')}: {e}")
 
-        xml_content = build_rss_xml(cfg, items, existing_xml_path=out_path)
-        with open(out_path, "w", encoding="utf-8") as out:
-            out.write(xml_content)
+    out_path = os.path.join("docs", "all.xml")
+    xml_content = build_combined_rss(all_items, existing_xml_path=out_path)
+    with open(out_path, "w", encoding="utf-8") as out:
+        out.write(xml_content)
+    print(f"[DONE] Wrote {out_path} ({len(all_items)} total items)")
 
 
 if __name__ == "__main__":
