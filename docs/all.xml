@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Сводная RSS-лента</title>
+    <link>https://strmweb.github.io/tgpost/all.xml</link>
+    <description>Объединённая лента новостей из всех добавленных сайтов</description>
+    <lastBuildDate>Tue, 15 Dec 2026 23:05:43 +0000</lastBuildDate>
+  </channel>
+</rss>
