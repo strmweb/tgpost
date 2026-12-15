@@ -25,7 +25,54 @@ def parse_dt(date_str: str, time_str: str) -> datetime.datetime | None:
         return None
 
 
-def extract_items(source_cfg: dict, limit: int = 15):
+def fetch_article_content(article_url: str) -> tuple[str, str | None]:
+    """Возвращает (html_описание_с_текстом_и_фото, url_картинки)."""
+    try:
+        resp = requests.get(article_url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+
+        # 1. Ищем картинку статьи
+        img_url = None
+        og_img = soup.find("meta", property="og:image")
+        if og_img and og_img.get("content"):
+            img_url = urljoin(article_url, og_img["content"].strip())
+
+        container = soup.find("article") or soup.find("main") or soup
+
+        if not img_url:
+            for img in container.find_all("img", src=True):
+                src = img["src"].strip()
+                if src.startswith("data:") or any(bad in src.lower() for bad in ("logo", "icon", "svg", "avatar", "banner")):
+                    continue
+                img_url = urljoin(article_url, src)
+                break
+
+        # 2. Собираем абзацы текста статьи
+        paragraphs = []
+        for p in container.find_all("p"):
+            txt = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
+            if len(txt) < 35:
+                continue
+            if txt.lower().startswith(("читайте також", "читайте также", "підписуйтесь", "подписывайтесь", "джерело:", "источник:")):
+                continue
+            if txt not in paragraphs:
+                paragraphs.append(txt)
+            if len("\n".join(paragraphs)) > 1800:
+                break
+
+        parts = []
+        if img_url:
+            parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
+        for p_txt in paragraphs[:8]:
+            parts.append(f"<p>{html.escape(p_txt)}</p>")
+
+        return "\n".join(parts), img_url
+    except Exception:
+        return "", None
+
+
+def extract_items(source_cfg: dict, limit: int = 10):
     page_url = source_cfg["url"]
     source_name = source_cfg.get("title") or urlparse(page_url).netloc
 
@@ -44,8 +91,7 @@ def extract_items(source_cfg: dict, limit: int = 15):
 
         full_url = urljoin(page_url, href)
         parsed_full = urlparse(full_url)
-        # Пропускаем саму страницу-раздел и внешние домены, если они не целевые
-        if parsed_full.path.rstrip("/") == base_path:
+        if parsed_full.path.rstrip("/") in ("", base_path):
             continue
         if full_url in seen_links:
             continue
@@ -72,19 +118,21 @@ def extract_items(source_cfg: dict, limit: int = 15):
 
         candidates = [x for x in filtered if not DATE_RE.fullmatch(x) and len(x) > 15]
         title = re.sub(r"\s+", " ", candidates[0] if candidates else link_text).strip()
-        if len(title) < 8:
+        if len(title) < 12:
             continue
 
-        desc = re.sub(r"\s+", " ", candidates[1] if len(candidates) > 1 else "").strip()
-        if desc == title:
-            desc = ""
+        desc_html, img_url = fetch_article_content(full_url)
+        if not desc_html:
+            fallback = re.sub(r"\s+", " ", candidates[1] if len(candidates) > 1 else "").strip()
+            desc_html = f"<p>{html.escape(fallback)}</p>" if fallback and fallback != title else ""
 
         seen_links.add(full_url)
         items.append({
             "source": source_name,
             "title": title,
             "link": full_url,
-            "description": desc,
+            "description_html": desc_html,
+            "image_url": img_url,
             "dt": dt_obj,
         })
 
@@ -99,7 +147,6 @@ def build_combined_rss(items: list, existing_xml_path: str | None = None) -> str
         with open(existing_xml_path, "r", encoding="utf-8") as f:
             return f.read()
 
-    # Сортируем от самых свежих к более старым (если дата распарсилась)
     def sort_key(it):
         dt = it["dt"]
         if dt is None:
@@ -125,8 +172,10 @@ def build_combined_rss(items: list, existing_xml_path: str | None = None) -> str
         ET.SubElement(el, "link").text = it["link"]
         guid = ET.SubElement(el, "guid", isPermaLink="true")
         guid.text = it["link"]
-        if it["description"]:
-            ET.SubElement(el, "description").text = html.unescape(it["description"])
+        if it["description_html"]:
+            ET.SubElement(el, "description").text = it["description_html"]
+        if it["image_url"]:
+            ET.SubElement(el, "enclosure", url=it["image_url"], type="image/jpeg")
         if it["dt"]:
             ET.SubElement(el, "pubDate").text = email.utils.format_datetime(
                 it["dt"].astimezone(datetime.timezone.utc)
