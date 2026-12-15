@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лента новостей</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111317;
+      color: #e6e8ec;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 16px;
+    }
+    .card {
+      background: #1a1d24;
+      border: 1px solid #2a2f3a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #9aa2b1;
+      margin-bottom: 6px;
+    }
+    .title a {
+      color: #7ab7ff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .desc {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #cfd5df;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Лента новостей</h1>
+    <div id="feed">Загрузка...</div>
+  </div>
+  <script>
+    fetch("all.xml?t=" + Date.now())
+      .then(r => r.text())
+      .then(xmlText => {
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+        const items = [...doc.querySelectorAll("item")];
+        const box = document.getElementById("feed");
+        if (!items.length) {
+          box.textContent = "Новостей пока нет.";
+          return;
+        }
+        box.innerHTML = items.map(it => {
+          const title = it.querySelector("title")?.textContent || "Без заголовка";
+          const link = it.querySelector("link")?.textContent || "#";
+          const desc = it.querySelector("description")?.textContent || "";
+          const pubDate = it.querySelector("pubDate")?.textContent || "";
+          return `
+            <article class="card">
+              <div class="meta">${pubDate}</div>
+              <div class="title"><a href="${link}" target="_blank" rel="noopener">${title}</a></div>
+              ${desc ? `<div class="desc">${desc}</div>` : ""}
+            </article>
+          `;
+        }).join("");
+      })
+      .catch(() => {
+        document.getElementById("feed").textContent = "Не удалось загрузить all.xml";
+      });
+  </script>
+</body>
+</html>
