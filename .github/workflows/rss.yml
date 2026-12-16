@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [run-rss]
-Нажми Commit changes.
 
 concurrency:
   group: rss-and-tg-pipeline
