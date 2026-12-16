@@ -123,13 +123,6 @@ def normalize_tg_channel_url(url: str) -> str | None:
 
 
 def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]:
-    """
-    Возвращает:
-      images: список URL всех фото/превью поста
-      videos: список URL всех видео и GIF (.mp4) поста
-      enclosure_url: главный URL для <enclosure>
-      enclosure_type: MIME-тип для <enclosure>
-    """
     images: list[str] = []
     videos: list[str] = []
 
@@ -151,7 +144,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
         if u not in videos:
             videos.append(u)
 
-    # 1. Ищем видео и GIF (<video> / <source>)
     for video_tag in msg_widget.find_all("video"):
         if video_tag.find_parent(class_="tgme_widget_message_user"):
             continue
@@ -160,7 +152,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
         for source_tag in video_tag.find_all("source", src=True):
             add_video(source_tag.get("src"))
 
-    # 2. Ищем все фото, альбомы, превью видео и стикеры внутри тела поста
     media_selectors = (
         ".tgme_widget_message_photo_wrap",
         ".tgme_widget_message_grouped_wrap",
@@ -184,7 +175,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
             for img in container.find_all("img", src=True):
                 add_image(img.get("src"))
 
-    # 3. Запасной проход по всем background-image внутри сообщения, кроме аватарки в шапке
     if not images and not videos:
         for el in msg_widget.find_all(style=True):
             if el.find_parent(class_="tgme_widget_message_user"):
@@ -226,15 +216,24 @@ def is_donation_or_card_post(text: str) -> bool:
     return any(word in lower for word in DONATE_KEYWORDS)
 
 
-def pick_tg_title(clean_lines: list[str]) -> str:
-    # Если первая строка состоит только из эмодзи/знаков (например "⚠️"), склеиваем со следующей строкой
+def pick_tg_title_and_body(clean_lines: list[str]) -> tuple[str, list[str]]:
     first = clean_lines[0]
     meaningful_first = re.sub(r"[^\wА-Яа-яІіЇїЄєҐґ]", "", first)
     if len(meaningful_first) < 4 and len(clean_lines) > 1:
         combined = f"{first} {clean_lines[1]}".strip()
+        used_lines = 2
     else:
         combined = first
-    return (combined[:120] + "…") if len(combined) > 120 else combined
+        used_lines = 1
+
+    if len(combined) > 120:
+        short_title = combined[:120] + "…"
+        body_lines = clean_lines
+    else:
+        short_title = combined
+        body_lines = clean_lines[used_lines:]
+
+    return short_title, body_lines
 
 
 def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEMS_PER_SOURCE) -> list[dict]:
@@ -252,7 +251,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
     now_utc = datetime.datetime.now(datetime.timezone.utc)
 
     for msg in soup.select(".tgme_widget_message"):
-        # Пропускаем системные сервисные сообщения ("Channel created", "Pinned message" и т.п.)
         if "service_message" in (msg.get("class") or []):
             continue
 
@@ -290,7 +288,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
 
         images, videos, enclosure_url, enclosure_type = extract_tg_media(msg)
 
-        # Если нет ни текста, ни медиа — пропускаем
         if not clean_lines and not images and not videos:
             continue
 
@@ -300,11 +297,11 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
             dt_utc = now_utc
 
         if clean_lines:
-            short_title = pick_tg_title(clean_lines)
+            short_title, body_lines = pick_tg_title_and_body(clean_lines)
         elif videos:
-            short_title = "Видео / GIF"
+            short_title, body_lines = "Видео / GIF", []
         else:
-            short_title = "Фото"
+            short_title, body_lines = "Фото", []
 
         formatted_title = f"[{source_name}] {short_title}" if source_name else short_title
 
@@ -315,11 +312,10 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
                 f'<p><video src="{html.escape(vid_url)}"{poster_attr} controls playsinline style="max-width:100%;"></video></p>'
             )
         for img_url in images:
-            # Не дублируем постер как отдельную картинку, если в посте только видео и 1 превью
             if videos and len(images) == 1:
                 break
             parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
-        for line in clean_lines:
+        for line in body_lines:
             parts.append(f"<p>{html.escape(line)}</p>")
 
         seen_links.add(post_link)
@@ -339,7 +335,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
 
 
 def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[str, dict]:
-    """Загружает из текущего all.xml записи не старше 24 часов."""
     kept: dict[str, dict] = {}
     if not xml_path or not os.path.exists(xml_path):
         return kept
@@ -360,7 +355,6 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
             if not link or not title:
                 continue
 
-            # Вычищаем старый служебный баннер Preview channel, если он успел попасть ранее
             if "preview channel" in title.lower():
                 continue
 
