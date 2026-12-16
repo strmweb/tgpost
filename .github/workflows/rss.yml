@@ -1,24 +1,21 @@
-name: Build RSS Feeds
+name: Build and Post RSS
 
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "feeds.json"
-      - "build_rss.py"
 
 concurrency:
-  group: build-rss-feeds
+  group: rss-and-tg-pipeline
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +25,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
       - name: Install dependencies
         run: pip install requests beautifulsoup4
@@ -36,14 +33,25 @@ jobs:
       - name: Build RSS
         run: python build_rss.py
 
-      - name: Commit updated RSS
+      - name: Post RSS to Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+        run: python bot_post.py
+
+      - name: Commit updated RSS and posted_links.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/
+          git add docs/ posted_links.json
           if ! git diff --staged --quiet; then
-            git commit -m "Update RSS"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
+            git commit -m "Update RSS and posted_links.json"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin HEAD:main; then
+                break
+              fi
+              echo "Push attempt $attempt failed, retrying..."
+              sleep 2
+            done
           fi
-          
