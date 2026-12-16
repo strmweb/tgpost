@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import time
 from urllib.parse import urljoin, urlparse
 import xml.etree.ElementTree as ET
 
@@ -53,6 +54,11 @@ TG_SKIP_TEXTS = {
 RETENTION_HOURS = 24
 MAX_ITEMS_PER_SOURCE = 15
 MAX_TOTAL_ITEMS = 300
+SOFT_TIME_LIMIT_SEC = 180
+
+
+def is_time_expired(start_monotonic: float, limit_sec: int = SOFT_TIME_LIMIT_SEC) -> bool:
+    return (time.monotonic() - start_monotonic) >= limit_sec
 
 
 def parse_dt(date_str: str, time_str: str) -> datetime.datetime | None:
@@ -242,7 +248,7 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
         return []
 
     source_name = (source_cfg.get("title") or "").strip()
-    resp = requests.get(tg_url, headers=HEADERS, timeout=25)
+    resp = requests.get(tg_url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
 
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -390,7 +396,7 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
 
 def fetch_article_content(article_url: str) -> tuple[str, str | None]:
     try:
-        resp = requests.get(article_url, headers=HEADERS, timeout=20)
+        resp = requests.get(article_url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
 
@@ -454,14 +460,19 @@ def looks_like_news_link(a_tag, full_url: str, base_netloc: str, base_path: str)
     return False
 
 
-def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEMS_PER_SOURCE):
+def extract_items(
+    source_cfg: dict,
+    known_links: set[str],
+    limit: int = MAX_ITEMS_PER_SOURCE,
+    start_monotonic: float | None = None,
+):
     if normalize_tg_channel_url(source_cfg.get("url", "")):
         return extract_tg_items(source_cfg, known_links=known_links, limit=limit)
 
     page_url = source_cfg["url"]
     source_name = (source_cfg.get("title") or "").strip()
 
-    resp = requests.get(page_url, headers=HEADERS, timeout=25)
+    resp = requests.get(page_url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
@@ -473,6 +484,9 @@ def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEM
     now_utc = datetime.datetime.now(datetime.timezone.utc)
 
     for a in soup.find_all("a", href=True):
+        if start_monotonic is not None and is_time_expired(start_monotonic):
+            break
+
         href = a["href"].strip()
         if not href or href.startswith("#") or href.startswith("javascript:") or href.startswith("mailto:"):
             continue
@@ -562,6 +576,7 @@ def build_combined_rss(items: list) -> str:
 
 
 def main():
+    start_monotonic = time.monotonic()
     os.makedirs("docs", exist_ok=True)
     out_path = os.path.join("docs", "all.xml")
 
@@ -576,8 +591,15 @@ def main():
 
     new_count = 0
     for src in sources:
+        if is_time_expired(start_monotonic):
+            print("[INFO] Soft time limit reached, saving collected items.")
+            break
         try:
-            items = extract_items(src, known_links=set(merged_by_link.keys()))
+            items = extract_items(
+                src,
+                known_links=set(merged_by_link.keys()),
+                start_monotonic=start_monotonic,
+            )
             for it in items:
                 if it["link"] not in merged_by_link and it["dt"] >= cutoff_utc:
                     merged_by_link[it["link"]] = it
