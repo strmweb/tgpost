@@ -12,6 +12,10 @@ CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()
 FEED_URL = "https://strmweb.github.io/tgpost/all.xml"
 STATE_FILE = "posted_links.json"
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+}
+
 
 def load_posted() -> list[str]:
     if not os.path.exists(STATE_FILE):
@@ -27,14 +31,38 @@ def save_posted(links: list[str]) -> None:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
 
 
-def parse_description_html(raw_desc: str) -> tuple[str | None, str]:
-    soup = BeautifulSoup(raw_desc or "", "html.parser")
+def parse_item(item_el: ET.Element) -> tuple[str, str, str | None, str | None, str]:
+    title = (item_el.findtext("title") or "").strip()
+    link = (item_el.findtext("link") or "").strip()
+    raw_desc = item_el.findtext("description") or ""
+
+    enclosure_el = item_el.find("enclosure")
+    enc_url = (enclosure_el.get("url") or "").strip() if enclosure_el is not None else ""
+    enc_type = (enclosure_el.get("type") or "").strip().lower() if enclosure_el is not None else ""
+
+    soup = BeautifulSoup(raw_desc, "html.parser")
+
+    video_url = None
+    video_tag = soup.find("video")
+    if video_tag:
+        video_url = (video_tag.get("src") or "").strip() or None
+        if not video_url:
+            src_tag = video_tag.find("source", src=True)
+            if src_tag:
+                video_url = src_tag["src"].strip()
+        video_tag.decompose()
 
     img_url = None
-    img = soup.find("img", src=True)
-    if img:
-        img_url = img["src"].strip()
-        img.decompose()
+    img_tag = soup.find("img", src=True)
+    if img_tag:
+        img_url = img_tag["src"].strip()
+        img_tag.decompose()
+
+    if enc_url:
+        if "video" in enc_type or enc_url.lower().endswith(".mp4"):
+            video_url = video_url or enc_url
+        else:
+            img_url = img_url or enc_url
 
     paragraphs = []
     for p in soup.find_all(["p", "div"]):
@@ -47,41 +75,34 @@ def parse_description_html(raw_desc: str) -> tuple[str | None, str]:
         if fallback:
             paragraphs.append(fallback)
 
-    return img_url, "\n\n".join(paragraphs)
+    return title, link, img_url, video_url, "\n\n".join(paragraphs)
 
 
-def send_to_channel(title: str, link: str, img_url: str | None, body_text: str) -> bool:
-    api_base = f"https://api.telegram.org/bot{BOT_TOKEN}"
+def download_bytes(url: str, max_bytes: int) -> bytes | None:
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        if not r.content or len(r.content) > max_bytes:
+            return None
+        return r.content
+    except Exception as e:
+        print(f"[WARN] Media download failed ({url}): {e}")
+        return None
+
+
+def send_text_message(api_base: str, title: str, link: str, body_text: str) -> bool:
     safe_title = html.escape(title)
     safe_link = html.escape(link)
     safe_body = html.escape(body_text)
 
-    if img_url:
-        caption = f"<b>{safe_title}</b>\n\n{safe_body}\n\n<a href=\"{safe_link}\">Источник</a>"
-        if len(caption) <= 1024:
-            r = requests.post(
-                f"{api_base}/sendPhoto",
-                data={
-                    "chat_id": CHANNEL_ID,
-                    "photo": img_url,
-                    "caption": caption,
-                    "parse_mode": "HTML",
-                },
-                timeout=30,
-            )
-            if r.ok:
-                return True
+    link_tail = f'\n\n<a href="{safe_link}">Читать полностью</a>' if link else ""
+    header_part = f"<b>{safe_title}</b>" if safe_title else ""
+    parts = [p for p in (header_part, safe_body) if p]
+    full_msg = "\n\n".join(parts) + link_tail
 
-    if img_url:
-        requests.post(
-            f"{api_base}/sendPhoto",
-            data={"chat_id": CHANNEL_ID, "photo": img_url},
-            timeout=30,
-        )
-
-    full_msg = f"<b>{safe_title}</b>\n\n{safe_body}\n\n<a href=\"{safe_link}\">Читать полностью</a>"
-    if len(full_msg) > 4000:
-        full_msg = full_msg[:3990] + "…"
+    if len(full_msg) > 4096:
+        reserve = len(link_tail) + 10
+        full_msg = full_msg[: max(200, 4096 - reserve)] + "…" + link_tail
 
     r = requests.post(
         f"{api_base}/sendMessage",
@@ -93,14 +114,89 @@ def send_to_channel(title: str, link: str, img_url: str | None, body_text: str) 
         },
         timeout=30,
     )
+    if not r.ok:
+        print(f"[ERR] sendMessage: {r.status_code} {r.text}")
     return r.ok
+
+
+def send_to_channel(title: str, link: str, img_url: str | None, video_url: str | None, body_text: str) -> bool:
+    api_base = f"https://api.telegram.org/bot{BOT_TOKEN}"
+    safe_title = html.escape(title)
+    safe_link = html.escape(link)
+    safe_body = html.escape(body_text)
+
+    link_tail = f'\n\n<a href="{safe_link}">Источник</a>' if link else ""
+    header_part = f"<b>{safe_title}</b>" if safe_title else ""
+    caption = "\n\n".join([p for p in (header_part, safe_body) if p]) + link_tail
+
+    # 1. Пробуем отправить видео/GIF (до ~45 МБ)
+    if video_url:
+        vid_bytes = download_bytes(video_url, max_bytes=45 * 1024 * 1024)
+        if vid_bytes:
+            if len(caption) <= 1024:
+                r = requests.post(
+                    f"{api_base}/sendVideo",
+                    data={
+                        "chat_id": CHANNEL_ID,
+                        "caption": caption,
+                        "parse_mode": "HTML",
+                        "supports_streaming": "true",
+                    },
+                    files={"video": ("video.mp4", vid_bytes, "video/mp4")},
+                    timeout=60,
+                )
+                if r.ok:
+                    return True
+                print(f"[WARN] sendVideo with caption failed: {r.status_code} {r.text}")
+
+            r_vid = requests.post(
+                f"{api_base}/sendVideo",
+                data={"chat_id": CHANNEL_ID, "supports_streaming": "true"},
+                files={"video": ("video.mp4", vid_bytes, "video/mp4")},
+                timeout=60,
+            )
+            if r_vid.ok:
+                return send_text_message(api_base, title, link, body_text)
+            print(f"[WARN] sendVideo failed: {r_vid.status_code} {r_vid.text}")
+
+    # 2. Пробуем отправить фото (до ~9 МБ)
+    if img_url:
+        img_bytes = download_bytes(img_url, max_bytes=9 * 1024 * 1024)
+        if img_bytes:
+            if len(caption) <= 1024:
+                r = requests.post(
+                    f"{api_base}/sendPhoto",
+                    data={
+                        "chat_id": CHANNEL_ID,
+                        "caption": caption,
+                        "parse_mode": "HTML",
+                    },
+                    files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
+                    timeout=45,
+                )
+                if r.ok:
+                    return True
+                print(f"[WARN] sendPhoto with caption failed: {r.status_code} {r.text}")
+
+            r_img = requests.post(
+                f"{api_base}/sendPhoto",
+                data={"chat_id": CHANNEL_ID},
+                files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
+                timeout=45,
+            )
+            if r_img.ok:
+                return send_text_message(api_base, title, link, body_text)
+            print(f"[WARN] sendPhoto failed: {r_img.status_code} {r_img.text}")
+
+    # 3. Запасной вариант — отправляем текст, чтобы новость всё равно попала в канал
+    return send_text_message(api_base, title, link, body_text)
 
 
 def main() -> None:
     if not BOT_TOKEN or not CHANNEL_ID:
         raise RuntimeError("Не заданы BOT_TOKEN или CHANNEL_ID")
 
-    resp = requests.get(FEED_URL, timeout=30)
+    resp = requests.get(FEED_URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
     root = ET.fromstring(resp.content)
 
@@ -108,15 +204,13 @@ def main() -> None:
     posted_set = set(posted_list)
 
     entries = []
-    for item in root.findall("./channel/item"):
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        desc = item.findtext("description") or ""
-        if link:
-            entries.append((title, link, desc))
+    for item_el in root.findall("./channel/item"):
+        parsed = parse_item(item_el)
+        if parsed[1]:
+            entries.append(parsed)
 
     if not posted_list:
-        for _, link, _ in entries:
+        for _, link, _, _, _ in entries:
             if link not in posted_set:
                 posted_list.append(link)
                 posted_set.add(link)
@@ -127,9 +221,8 @@ def main() -> None:
     new_entries = [e for e in entries if e[1] not in posted_set]
     print(f"[INFO] Found {len(new_entries)} new items.")
 
-    for title, link, desc in reversed(new_entries):
-        img_url, body_text = parse_description_html(desc)
-        if send_to_channel(title, link, img_url, body_text):
+    for title, link, img_url, video_url, body_text in reversed(new_entries):
+        if send_to_channel(title, link, img_url, video_url, body_text):
             posted_list.append(link)
             posted_set.add(link)
             save_posted(posted_list)
