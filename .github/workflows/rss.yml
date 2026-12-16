@@ -2,8 +2,11 @@ name: Build and Post RSS
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0,15,30,45 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [run-rss]
+Нажми Commit changes.
 
 concurrency:
   group: rss-and-tg-pipeline
