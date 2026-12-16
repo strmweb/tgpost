@@ -1,5 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime
 import email.utils
+import hashlib
 import html
 import json
 import os
@@ -53,6 +55,7 @@ TG_SKIP_TEXTS = {
 RETENTION_HOURS = 24
 MAX_ITEMS_PER_SOURCE = 15
 MAX_TOTAL_ITEMS = 300
+MAX_WORKERS = 8
 
 
 def parse_dt(date_str: str, time_str: str) -> datetime.datetime | None:
@@ -86,6 +89,16 @@ def parse_iso_dt(iso_str: str) -> datetime.datetime | None:
         return dt.astimezone(datetime.timezone.utc)
     except Exception:
         return None
+
+
+def make_content_fingerprint(title: str, desc_html: str) -> str:
+    soup = BeautifulSoup(desc_html or "", "html.parser")
+    text = soup.get_text(" ", strip=True)
+    cleaned_title = re.sub(r"^\[[^\]]+\]\s*", "", title or "")
+    normalized = re.sub(r"[^a-zа-яіїєґ0-9]+", "", f"{cleaned_title} {text}".lower())
+    if len(normalized) < 25:
+        return ""
+    return hashlib.sha1(normalized[:300].encode("utf-8")).hexdigest()[:16]
 
 
 def is_junk_text(text: str) -> bool:
@@ -123,13 +136,6 @@ def normalize_tg_channel_url(url: str) -> str | None:
 
 
 def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]:
-    """
-    Возвращает:
-      images: список URL всех фото/превью поста
-      videos: список URL всех видео и GIF (.mp4) поста
-      enclosure_url: главный URL для <enclosure>
-      enclosure_type: MIME-тип для <enclosure>
-    """
     images: list[str] = []
     videos: list[str] = []
 
@@ -151,7 +157,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
         if u not in videos:
             videos.append(u)
 
-    # 1. Ищем видео и GIF (<video> / <source>)
     for video_tag in msg_widget.find_all("video"):
         if video_tag.find_parent(class_="tgme_widget_message_user"):
             continue
@@ -160,7 +165,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
         for source_tag in video_tag.find_all("source", src=True):
             add_video(source_tag.get("src"))
 
-    # 2. Ищем все фото, альбомы, превью видео и стикеры внутри тела поста
     media_selectors = (
         ".tgme_widget_message_photo_wrap",
         ".tgme_widget_message_grouped_wrap",
@@ -184,7 +188,6 @@ def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]
             for img in container.find_all("img", src=True):
                 add_image(img.get("src"))
 
-    # 3. Запасной проход по всем background-image внутри сообщения, кроме аватарки в шапке
     if not images and not videos:
         for el in msg_widget.find_all(style=True):
             if el.find_parent(class_="tgme_widget_message_user"):
@@ -227,7 +230,6 @@ def is_donation_or_card_post(text: str) -> bool:
 
 
 def pick_tg_title(clean_lines: list[str]) -> str:
-    # Если первая строка состоит только из эмодзи/знаков (например "⚠️"), склеиваем со следующей строкой
     first = clean_lines[0]
     meaningful_first = re.sub(r"[^\wА-Яа-яІіЇїЄєҐґ]", "", first)
     if len(meaningful_first) < 4 and len(clean_lines) > 1:
@@ -243,7 +245,7 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
         return []
 
     source_name = source_cfg.get("title") or urlparse(tg_url).path.strip("/").split("/")[-1]
-    resp = requests.get(tg_url, headers=HEADERS, timeout=25)
+    resp = requests.get(tg_url, headers=HEADERS, timeout=15)
     resp.raise_for_status()
 
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -252,7 +254,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
     now_utc = datetime.datetime.now(datetime.timezone.utc)
 
     for msg in soup.select(".tgme_widget_message"):
-        # Пропускаем системные сервисные сообщения ("Channel created", "Pinned message" и т.п.)
         if "service_message" in (msg.get("class") or []):
             continue
 
@@ -290,7 +291,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
 
         images, videos, enclosure_url, enclosure_type = extract_tg_media(msg)
 
-        # Если нет ни текста, ни медиа — пропускаем
         if not clean_lines and not images and not videos:
             continue
 
@@ -315,7 +315,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
                 f'<p><video src="{html.escape(vid_url)}"{poster_attr} controls playsinline style="max-width:100%;"></video></p>'
             )
         for img_url in images:
-            # Не дублируем постер как отдельную картинку, если в посте только видео и 1 превью
             if videos and len(images) == 1:
                 break
             parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
@@ -339,7 +338,6 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
 
 
 def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[str, dict]:
-    """Загружает из текущего all.xml записи не старше 24 часов."""
     kept: dict[str, dict] = {}
     if not xml_path or not os.path.exists(xml_path):
         return kept
@@ -360,7 +358,6 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
             if not link or not title:
                 continue
 
-            # Вычищаем старый служебный баннер Preview channel, если он успел попасть ранее
             if "preview channel" in title.lower():
                 continue
 
@@ -396,7 +393,7 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
 
 def fetch_article_content(article_url: str) -> tuple[str, str | None]:
     try:
-        resp = requests.get(article_url, headers=HEADERS, timeout=20)
+        resp = requests.get(article_url, headers=HEADERS, timeout=12)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
 
@@ -467,7 +464,7 @@ def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEM
     page_url = source_cfg["url"]
     source_name = source_cfg.get("title") or urlparse(page_url).netloc
 
-    resp = requests.get(page_url, headers=HEADERS, timeout=25)
+    resp = requests.get(page_url, headers=HEADERS, timeout=15)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
@@ -577,20 +574,41 @@ def main():
     merged_by_link = load_existing_items(out_path, cutoff_utc)
     print(f"[INFO] Kept {len(merged_by_link)} existing items (< {RETENTION_HOURS}h old)")
 
+    known_fingerprints = {
+        fp
+        for it in merged_by_link.values()
+        if (fp := make_content_fingerprint(it.get("full_title", ""), it.get("description_html", "")))
+    }
+
     with open("feeds.json", "r", encoding="utf-8") as f:
         sources = json.load(f)
 
     new_count = 0
-    for src in sources:
-        try:
-            items = extract_items(src, known_links=set(merged_by_link.keys()))
-            for it in items:
-                if it["link"] not in merged_by_link and it["dt"] >= cutoff_utc:
-                    merged_by_link[it["link"]] = it
-                    new_count += 1
-            print(f"[OK] {src.get('url')}: {len(items)} new items")
-        except Exception as e:
-            print(f"[WARN] {src.get('url')}: {e}")
+    known_links_snapshot = set(merged_by_link.keys())
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        future_to_src = {
+            pool.submit(extract_items, src, known_links_snapshot): src
+            for src in sources
+        }
+        for fut in as_completed(future_to_src):
+            src = future_to_src[fut]
+            try:
+                items = fut.result()
+                added_for_src = 0
+                for it in items:
+                    fp = make_content_fingerprint(it.get("full_title", ""), it.get("description_html", ""))
+                    if it["link"] in merged_by_link or (fp and fp in known_fingerprints):
+                        continue
+                    if it["dt"] >= cutoff_utc:
+                        merged_by_link[it["link"]] = it
+                        if fp:
+                            known_fingerprints.add(fp)
+                        new_count += 1
+                        added_for_src += 1
+                print(f"[OK] {src.get('url')}: +{added_for_src} new items")
+            except Exception as e:
+                print(f"[WARN] {src.get('url')}: {e}")
 
     xml_content = build_combined_rss(list(merged_by_link.values()))
     with open(out_path, "w", encoding="utf-8") as out:
