@@ -146,20 +146,36 @@ def _post_with_flood_wait(
     return last_resp
 
 
-def send_text_message(api_base: str, title: str, link: str, body_text: str) -> bool:
+def _fit_text_limit(title: str, link: str, body_text: str, max_len: int, link_label: str = "Источник") -> str:
     safe_title = html.escape(title)
     safe_link = html.escape(link)
     safe_body = html.escape(body_text)
 
-    link_tail = f'\n\n<a href="{safe_link}">Читать полностью</a>' if link else ""
+    link_tail = f'\n\n<a href="{safe_link}">{html.escape(link_label)}</a>' if link else ""
     header_part = f"<b>{safe_title}</b>" if safe_title else ""
-    parts = [p for p in (header_part, safe_body) if p]
-    full_msg = "\n\n".join(parts) + link_tail
+    full_msg = "\n\n".join([p for p in (header_part, safe_body) if p]) + link_tail
 
-    if len(full_msg) > 4096:
-        reserve = len(link_tail) + 10
-        full_msg = full_msg[: max(200, 4096 - reserve)] + "…" + link_tail
+    if len(full_msg) <= max_len:
+        return full_msg
 
+    ellipsis = "…"
+    fixed_len = len(link_tail) + len(ellipsis)
+    if header_part:
+        sep_len = 2 if safe_body else 0
+        avail_for_body = max_len - fixed_len - len(header_part) - sep_len
+        if avail_for_body >= 20:
+            trimmed_body = safe_body[:avail_for_body].rstrip()
+            return f"{header_part}\n\n{trimmed_body}{ellipsis}{link_tail}"
+        avail_for_title = max_len - fixed_len - len("<b></b>")
+        trimmed_title = safe_title[: max(10, avail_for_title)].rstrip()
+        return f"<b>{trimmed_title}</b>{ellipsis}{link_tail}"
+
+    avail_for_body = max(10, max_len - fixed_len)
+    return f"{safe_body[:avail_for_body].rstrip()}{ellipsis}{link_tail}"
+
+
+def send_text_message(api_base: str, title: str, link: str, body_text: str) -> bool:
+    full_msg = _fit_text_limit(title, link, body_text, max_len=4096, link_label="Источник")
     r = _post_with_flood_wait(
         f"{api_base}/sendMessage",
         data={
@@ -180,74 +196,44 @@ def send_text_message(api_base: str, title: str, link: str, body_text: str) -> b
 
 def send_to_channel(title: str, link: str, img_url: str | None, video_url: str | None, body_text: str) -> bool:
     api_base = f"https://api.telegram.org/bot{BOT_TOKEN}"
-    safe_title = html.escape(title)
-    safe_link = html.escape(link)
-    safe_body = html.escape(body_text)
-
-    link_tail = f'\n\n<a href="{safe_link}">Источник</a>' if link else ""
-    header_part = f"<b>{safe_title}</b>" if safe_title else ""
-    caption = "\n\n".join([p for p in (header_part, safe_body) if p]) + link_tail
+    caption = _fit_text_limit(title, link, body_text, max_len=1024, link_label="Источник")
 
     if video_url:
         vid_bytes = download_bytes(video_url, max_bytes=45 * 1024 * 1024)
         if vid_bytes:
-            if len(caption) <= 1024:
-                r = _post_with_flood_wait(
-                    f"{api_base}/sendVideo",
-                    data={
-                        "chat_id": CHANNEL_ID,
-                        "caption": caption,
-                        "parse_mode": "HTML",
-                        "supports_streaming": "true",
-                    },
-                    files={"video": ("video.mp4", vid_bytes, "video/mp4")},
-                    timeout=60,
-                )
-                if r is not None and r.ok:
-                    return True
-                if r is not None:
-                    print(f"[WARN] sendVideo with caption failed: {r.status_code} {r.text}")
-
-            r_vid = _post_with_flood_wait(
+            r = _post_with_flood_wait(
                 f"{api_base}/sendVideo",
-                data={"chat_id": CHANNEL_ID, "supports_streaming": "true"},
+                data={
+                    "chat_id": CHANNEL_ID,
+                    "caption": caption,
+                    "parse_mode": "HTML",
+                    "supports_streaming": "true",
+                },
                 files={"video": ("video.mp4", vid_bytes, "video/mp4")},
                 timeout=60,
             )
-            if r_vid is not None and r_vid.ok:
-                return send_text_message(api_base, title, link, body_text)
-            if r_vid is not None:
-                print(f"[WARN] sendVideo failed: {r_vid.status_code} {r_vid.text}")
+            if r is not None and r.ok:
+                return True
+            if r is not None:
+                print(f"[WARN] sendVideo failed: {r.status_code} {r.text}")
 
     if img_url:
         img_bytes = download_bytes(img_url, max_bytes=9 * 1024 * 1024)
         if img_bytes:
-            if len(caption) <= 1024:
-                r = _post_with_flood_wait(
-                    f"{api_base}/sendPhoto",
-                    data={
-                        "chat_id": CHANNEL_ID,
-                        "caption": caption,
-                        "parse_mode": "HTML",
-                    },
-                    files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
-                    timeout=45,
-                )
-                if r is not None and r.ok:
-                    return True
-                if r is not None:
-                    print(f"[WARN] sendPhoto with caption failed: {r.status_code} {r.text}")
-
-            r_img = _post_with_flood_wait(
+            r = _post_with_flood_wait(
                 f"{api_base}/sendPhoto",
-                data={"chat_id": CHANNEL_ID},
+                data={
+                    "chat_id": CHANNEL_ID,
+                    "caption": caption,
+                    "parse_mode": "HTML",
+                },
                 files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
                 timeout=45,
             )
-            if r_img is not None and r_img.ok:
-                return send_text_message(api_base, title, link, body_text)
-            if r_img is not None:
-                print(f"[WARN] sendPhoto failed: {r_img.status_code} {r_img.text}")
+            if r is not None and r.ok:
+                return True
+            if r is not None:
+                print(f"[WARN] sendPhoto failed: {r.status_code} {r.text}")
 
     return send_text_message(api_base, title, link, body_text)
 
