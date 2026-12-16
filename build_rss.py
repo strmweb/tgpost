@@ -37,7 +37,8 @@ DONATE_KEYWORDS = (
     "сбер",
     "юмани",
     "збір",
-    "збору".
+    "збору",
+    "збіру",
     "сбор",
     "на нужды",
     "помощь",
@@ -259,6 +260,10 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
     for msg in soup.select(".tgme_widget_message"):
         if "service_message" in (msg.get("class") or []):
             continue
+
+        # Убираем вложенный блок цитирования/ответа, чтобы не подмешивался текст чужого/предыдущего поста
+        for reply_el in msg.select(".tgme_widget_message_reply, .tgme_widget_message_forwarded_from"):
+            reply_el.decompose()
 
         link_el = msg.select_one("a.tgme_widget_message_date[href]")
         post_link = link_el["href"].strip() if link_el else ""
