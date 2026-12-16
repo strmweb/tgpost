@@ -36,6 +36,8 @@ DONATE_KEYWORDS = (
     "приват",
     "сбер",
     "юмани",
+    "збір",
+    "збору".
     "сбор",
     "на нужды",
     "помощь",
@@ -109,8 +111,6 @@ def is_junk_text(text: str) -> bool:
         "читайте также",
         "підписуйтесь",
         "подписывайтесь",
-        "джерело:",
-        "источник:",
     )
     return any(low.startswith(prefix) for prefix in junk_starts)
 
