@@ -90,6 +90,42 @@ def download_bytes(url: str, max_bytes: int) -> bytes | None:
         return None
 
 
+def _extract_retry_after(resp_obj: requests.Response) -> int:
+    try:
+        data = resp_obj.json()
+        ra = data.get("parameters", {}).get("retry_after")
+        if isinstance(ra, (int, float)) and ra > 0:
+            return int(ra) + 1
+    except Exception:
+        pass
+    m = re.search(r'"retry_after"\s*:\s*(\d+)', resp_obj.text or "")
+    if m:
+        return int(m.group(1)) + 1
+    return 25
+
+
+def _post_with_flood_wait(
+    url: str,
+    data: dict,
+    files: dict | None = None,
+    timeout: int = 45,
+    max_retries: int = 3,
+) -> requests.Response | None:
+    last_resp = None
+    for attempt in range(max_retries):
+        r = requests.post(url, data=data, files=files, timeout=timeout)
+        last_resp = r
+        if r.ok:
+            return r
+        if r.status_code == 429:
+            wait_sec = _extract_retry_after(r)
+            print(f"[WAIT] Flood control 429, sleeping {wait_sec}s (attempt {attempt + 1}/{max_retries})")
+            time.sleep(wait_sec)
+            continue
+        return r
+    return last_resp
+
+
 def send_text_message(api_base: str, title: str, link: str, body_text: str) -> bool:
     safe_title = html.escape(title)
     safe_link = html.escape(link)
@@ -104,7 +140,7 @@ def send_text_message(api_base: str, title: str, link: str, body_text: str) -> b
         reserve = len(link_tail) + 10
         full_msg = full_msg[: max(200, 4096 - reserve)] + "…" + link_tail
 
-    r = requests.post(
+    r = _post_with_flood_wait(
         f"{api_base}/sendMessage",
         data={
             "chat_id": CHANNEL_ID,
@@ -114,9 +150,12 @@ def send_text_message(api_base: str, title: str, link: str, body_text: str) -> b
         },
         timeout=30,
     )
-    if not r.ok:
-        print(f"[ERR] sendMessage: {r.status_code} {r.text}")
-    return r.ok
+    if r is None or not r.ok:
+        code = r.status_code if r is not None else "no_resp"
+        txt = r.text if r is not None else ""
+        print(f"[ERR] sendMessage: {code} {txt}")
+        return False
+    return True
 
 
 def send_to_channel(title: str, link: str, img_url: str | None, video_url: str | None, body_text: str) -> bool:
@@ -129,12 +168,11 @@ def send_to_channel(title: str, link: str, img_url: str | None, video_url: str |
     header_part = f"<b>{safe_title}</b>" if safe_title else ""
     caption = "\n\n".join([p for p in (header_part, safe_body) if p]) + link_tail
 
-    # 1. Пробуем отправить видео/GIF (до ~45 МБ)
     if video_url:
         vid_bytes = download_bytes(video_url, max_bytes=45 * 1024 * 1024)
         if vid_bytes:
             if len(caption) <= 1024:
-                r = requests.post(
+                r = _post_with_flood_wait(
                     f"{api_base}/sendVideo",
                     data={
                         "chat_id": CHANNEL_ID,
@@ -145,26 +183,27 @@ def send_to_channel(title: str, link: str, img_url: str | None, video_url: str |
                     files={"video": ("video.mp4", vid_bytes, "video/mp4")},
                     timeout=60,
                 )
-                if r.ok:
+                if r is not None and r.ok:
                     return True
-                print(f"[WARN] sendVideo with caption failed: {r.status_code} {r.text}")
+                if r is not None:
+                    print(f"[WARN] sendVideo with caption failed: {r.status_code} {r.text}")
 
-            r_vid = requests.post(
+            r_vid = _post_with_flood_wait(
                 f"{api_base}/sendVideo",
                 data={"chat_id": CHANNEL_ID, "supports_streaming": "true"},
                 files={"video": ("video.mp4", vid_bytes, "video/mp4")},
                 timeout=60,
             )
-            if r_vid.ok:
+            if r_vid is not None and r_vid.ok:
                 return send_text_message(api_base, title, link, body_text)
-            print(f"[WARN] sendVideo failed: {r_vid.status_code} {r_vid.text}")
+            if r_vid is not None:
+                print(f"[WARN] sendVideo failed: {r_vid.status_code} {r_vid.text}")
 
-    # 2. Пробуем отправить фото (до ~9 МБ)
     if img_url:
         img_bytes = download_bytes(img_url, max_bytes=9 * 1024 * 1024)
         if img_bytes:
             if len(caption) <= 1024:
-                r = requests.post(
+                r = _post_with_flood_wait(
                     f"{api_base}/sendPhoto",
                     data={
                         "chat_id": CHANNEL_ID,
@@ -174,21 +213,22 @@ def send_to_channel(title: str, link: str, img_url: str | None, video_url: str |
                     files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
                     timeout=45,
                 )
-                if r.ok:
+                if r is not None and r.ok:
                     return True
-                print(f"[WARN] sendPhoto with caption failed: {r.status_code} {r.text}")
+                if r is not None:
+                    print(f"[WARN] sendPhoto with caption failed: {r.status_code} {r.text}")
 
-            r_img = requests.post(
+            r_img = _post_with_flood_wait(
                 f"{api_base}/sendPhoto",
                 data={"chat_id": CHANNEL_ID},
                 files={"photo": ("image.jpg", img_bytes, "image/jpeg")},
                 timeout=45,
             )
-            if r_img.ok:
+            if r_img is not None and r_img.ok:
                 return send_text_message(api_base, title, link, body_text)
-            print(f"[WARN] sendPhoto failed: {r_img.status_code} {r_img.text}")
+            if r_img is not None:
+                print(f"[WARN] sendPhoto failed: {r_img.status_code} {r_img.text}")
 
-    # 3. Запасной вариант — отправляем текст, чтобы новость всё равно попала в канал
     return send_text_message(api_base, title, link, body_text)
 
 
@@ -227,7 +267,7 @@ def main() -> None:
             posted_set.add(link)
             save_posted(posted_list)
             print(f"[POSTED] {title}")
-            time.sleep(1.5)
+            time.sleep(3.0)
         else:
             print(f"[FAIL] Could not post: {title}")
 
