@@ -20,7 +20,7 @@ KYIV_TZ = datetime.timezone(datetime.timedelta(hours=2))
 
 CARD_PATTERN = re.compile(r"(?:\b\d[\s-]?){15,18}\d\b")
 LINK_PATTERN = re.compile(r"(?:https?://|t\.me/|telegram\.me/|www\.)\S+", re.IGNORECASE)
-TG_PHOTO_BG_RE = re.compile(r"background-image:\s*url\(['\"]?(https?://[^'\")]+)['\"]?\)", re.IGNORECASE)
+BG_URL_RE = re.compile(r"background-image\s*:\s*url\(\s*['\"]?(https?://[^'\")\s]+)['\"]?\s*\)", re.IGNORECASE)
 
 DONATE_KEYWORDS = (
     "донат",
@@ -122,27 +122,84 @@ def normalize_tg_channel_url(url: str) -> str | None:
     return f"https://t.me/s/{parts[0]}"
 
 
-def extract_tg_photo(msg_widget) -> str | None:
-    for selector in (
-        ".tgme_widget_message_photo_wrap",
-        ".tgme_widget_message_grouped_layer",
-        ".tgme_widget_message_video_thumb",
-    ):
-        container = msg_widget.select_one(selector)
-        if not container:
+def extract_tg_media(msg_widget) -> tuple[list[str], list[str], str | None, str]:
+    """
+    Возвращает:
+      images: список URL всех фото/превью поста
+      videos: список URL всех видео и GIF (.mp4) поста
+      enclosure_url: главный URL для <enclosure>
+      enclosure_type: MIME-тип для <enclosure>
+    """
+    images: list[str] = []
+    videos: list[str] = []
+
+    def add_image(url: str | None):
+        if not url:
+            return
+        u = url.strip()
+        if not u.startswith(("http://", "https://")):
+            return
+        if u not in images:
+            images.append(u)
+
+    def add_video(url: str | None):
+        if not url:
+            return
+        u = url.strip()
+        if not u.startswith(("http://", "https://")):
+            return
+        if u not in videos:
+            videos.append(u)
+
+    # 1. Ищем видео и GIF (<video> / <source>)
+    for video_tag in msg_widget.find_all("video"):
+        if video_tag.find_parent(class_="tgme_widget_message_user"):
             continue
-        for el in container.find_all(style=True):
-            m = TG_PHOTO_BG_RE.search(el["style"])
-            if m:
-                src = m.group(1).strip()
-                if "avatar" not in src.lower():
-                    return src
-        img = container.find("img", src=True)
-        if img:
-            src = img["src"].strip()
-            if "avatar" not in src.lower():
-                return src
-    return None
+        add_video(video_tag.get("src"))
+        add_image(video_tag.get("poster"))
+        for source_tag in video_tag.find_all("source", src=True):
+            add_video(source_tag.get("src"))
+
+    # 2. Ищем все фото, альбомы, превью видео и стикеры внутри тела поста
+    media_selectors = (
+        ".tgme_widget_message_photo_wrap",
+        ".tgme_widget_message_grouped_wrap",
+        ".tgme_widget_message_grouped_layer",
+        ".tgme_widget_message_video_player",
+        ".tgme_widget_message_video_wrap",
+        ".tgme_widget_message_video_thumb",
+        ".tgme_widget_message_roundvideo_player",
+        ".tgme_widget_message_sticker_wrap",
+    )
+    for selector in media_selectors:
+        for container in msg_widget.select(selector):
+            if container.find_parent(class_="tgme_widget_message_user"):
+                continue
+            if container.has_attr("style"):
+                for m in BG_URL_RE.finditer(container["style"]):
+                    add_image(m.group(1))
+            for el in container.find_all(style=True):
+                for m in BG_URL_RE.finditer(el["style"]):
+                    add_image(m.group(1))
+            for img in container.find_all("img", src=True):
+                add_image(img.get("src"))
+
+    # 3. Запасной проход по всем background-image внутри сообщения, кроме аватарки в шапке
+    if not images and not videos:
+        for el in msg_widget.find_all(style=True):
+            if el.find_parent(class_="tgme_widget_message_user"):
+                continue
+            classes = " ".join(el.get("class") or []).lower()
+            if "user_photo" in classes or "author" in classes:
+                continue
+            for m in BG_URL_RE.finditer(el["style"]):
+                add_image(m.group(1))
+
+    if videos:
+        return images, videos, videos[0], "video/mp4"
+    if images:
+        return images, videos, images[0], "image/jpeg"
+    return images, videos, None, "image/jpeg"
 
 
 def has_unwanted_tg_link(msg_widget, text: str, post_link: str) -> bool:
@@ -169,6 +226,17 @@ def is_donation_or_card_post(text: str) -> bool:
     return any(word in lower for word in DONATE_KEYWORDS)
 
 
+def pick_tg_title(clean_lines: list[str]) -> str:
+    # Если первая строка состоит только из эмодзи/знаков (например "⚠️"), склеиваем со следующей строкой
+    first = clean_lines[0]
+    meaningful_first = re.sub(r"[^\wА-Яа-яІіЇїЄєҐґ]", "", first)
+    if len(meaningful_first) < 4 and len(clean_lines) > 1:
+        combined = f"{first} {clean_lines[1]}".strip()
+    else:
+        combined = first
+    return (combined[:120] + "…") if len(combined) > 120 else combined
+
+
 def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEMS_PER_SOURCE) -> list[dict]:
     tg_url = normalize_tg_channel_url(source_cfg["url"])
     if not tg_url:
@@ -184,33 +252,46 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
     now_utc = datetime.datetime.now(datetime.timezone.utc)
 
     for msg in soup.select(".tgme_widget_message"):
-        text_el = msg.select_one(".tgme_widget_message_text")
-        if not text_el:
-            continue
-
-        for junk_a in text_el.select("a.tgme_widget_message_owner_name, a.tgme_widget_message_from_name"):
-            junk_a.decompose()
-
-        for br in text_el.find_all("br"):
-            br.replace_with("\n")
-        raw_text = text_el.get_text("\n")
-        lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw_text.splitlines()]
-        clean_lines = [line for line in lines if line and line.lower() not in TG_SKIP_TEXTS]
-        clean_text = "\n".join(clean_lines).strip()
-
-        if not clean_text or clean_text.lower() in TG_SKIP_TEXTS or len(clean_text) < 12:
+        # Пропускаем системные сервисные сообщения ("Channel created", "Pinned message" и т.п.)
+        if "service_message" in (msg.get("class") or []):
             continue
 
         link_el = msg.select_one("a.tgme_widget_message_date[href]")
-        post_link = link_el["href"].strip() if link_el else tg_url
+        post_link = link_el["href"].strip() if link_el else ""
+        if not post_link:
+            continue
 
         if post_link in seen_links or post_link in known_links:
             seen_links.add(post_link)
             continue
 
-        if has_unwanted_tg_link(msg, clean_text, post_link):
+        text_el = msg.select_one(".tgme_widget_message_text")
+        clean_lines: list[str] = []
+        if text_el:
+            for junk_a in text_el.select("a.tgme_widget_message_owner_name, a.tgme_widget_message_from_name"):
+                junk_a.decompose()
+            for br in text_el.find_all("br"):
+                br.replace_with("\n")
+            raw_text = text_el.get_text("\n")
+            lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw_text.splitlines()]
+            clean_lines = [line for line in lines if line and line.lower() not in TG_SKIP_TEXTS]
+
+        clean_text = "\n".join(clean_lines).strip()
+        if clean_text.lower() in TG_SKIP_TEXTS:
             continue
-        if is_donation_or_card_post(clean_text):
+
+        if clean_text:
+            if has_unwanted_tg_link(msg, clean_text, post_link):
+                continue
+            if is_donation_or_card_post(clean_text):
+                continue
+        elif msg.select_one(".tgme_widget_message_link_preview"):
+            continue
+
+        images, videos, enclosure_url, enclosure_type = extract_tg_media(msg)
+
+        # Если нет ни текста, ни медиа — пропускаем
+        if not clean_lines and not images and not videos:
             continue
 
         time_el = msg.select_one("time[datetime]")
@@ -218,13 +299,25 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
         if dt_utc is None:
             dt_utc = now_utc
 
-        img_url = extract_tg_photo(msg)
-        first_line = clean_lines[0]
-        short_title = (first_line[:120] + "…") if len(first_line) > 120 else first_line
+        if clean_lines:
+            short_title = pick_tg_title(clean_lines)
+        elif videos:
+            short_title = "Видео / GIF"
+        else:
+            short_title = "Фото"
+
         formatted_title = f"[{source_name}] {short_title}" if source_name else short_title
 
         parts = []
-        if img_url:
+        for vid_url in videos:
+            poster_attr = f' poster="{html.escape(images[0])}"' if images else ""
+            parts.append(
+                f'<p><video src="{html.escape(vid_url)}"{poster_attr} controls playsinline style="max-width:100%;"></video></p>'
+            )
+        for img_url in images:
+            # Не дублируем постер как отдельную картинку, если в посте только видео и 1 превью
+            if videos and len(images) == 1:
+                break
             parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
         for line in clean_lines:
             parts.append(f"<p>{html.escape(line)}</p>")
@@ -234,7 +327,8 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
             "full_title": formatted_title,
             "link": post_link,
             "description_html": "\n".join(parts),
-            "image_url": img_url,
+            "image_url": enclosure_url,
+            "enclosure_type": enclosure_type,
             "dt": dt_utc,
         })
 
@@ -261,8 +355,13 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
 
             enclosure_el = item_el.find("enclosure")
             img_url = enclosure_el.get("url") if enclosure_el is not None else None
+            enclosure_type = enclosure_el.get("type") if enclosure_el is not None else "image/jpeg"
 
             if not link or not title:
+                continue
+
+            # Вычищаем старый служебный баннер Preview channel, если он успел попасть ранее
+            if "preview channel" in title.lower():
                 continue
 
             dt_utc = None
@@ -286,6 +385,7 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
                 "link": link,
                 "description_html": desc_html,
                 "image_url": img_url,
+                "enclosure_type": enclosure_type or "image/jpeg",
                 "dt": dt_utc,
             }
     except Exception as e:
@@ -427,6 +527,7 @@ def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEM
             "link": full_url,
             "description_html": desc_html,
             "image_url": img_url,
+            "enclosure_type": "image/jpeg",
             "dt": dt_obj.astimezone(datetime.timezone.utc),
         })
 
@@ -458,7 +559,7 @@ def build_combined_rss(items: list) -> str:
         if it["description_html"]:
             ET.SubElement(el, "description").text = it["description_html"]
         if it["image_url"]:
-            ET.SubElement(el, "enclosure", url=it["image_url"], type="image/jpeg")
+            ET.SubElement(el, "enclosure", url=it["image_url"], type=it.get("enclosure_type", "image/jpeg"))
         if it["dt"]:
             ET.SubElement(el, "pubDate").text = email.utils.format_datetime(it["dt"])
 
