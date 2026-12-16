@@ -11,12 +11,36 @@ import requests
 from bs4 import BeautifulSoup
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 DATE_RE = re.compile(r"\b(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2})\b")
 TIME_ONLY_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 ARTICLE_PATH_RE = re.compile(r"/(?:news|publications|articles|columns)/\d{4}/\d{2}/\d{2}/[^/?#]+/?$", re.I)
 KYIV_TZ = datetime.timezone(datetime.timedelta(hours=2))
+
+CARD_PATTERN = re.compile(r"(?:\b\d[\s-]?){15,18}\d\b")
+LINK_PATTERN = re.compile(r"(?:https?://|t\.me/|telegram\.me/|www\.)\S+", re.IGNORECASE)
+TG_PHOTO_BG_RE = re.compile(r"background-image:\s*url\(['\"]?(https?://[^'\")]+)['\"]?\)", re.IGNORECASE)
+
+DONATE_KEYWORDS = (
+    "донат",
+    "донаты",
+    "donate",
+    "donation",
+    "карта",
+    "карту",
+    "карты",
+    "реквизит",
+    "монобанк",
+    "приват",
+    "сбер",
+    "юмани",
+    "сбор",
+    "на нужды",
+    "помощь",
+    "кидайте на",
+    "перевод по номеру",
+)
 
 RETENTION_HOURS = 24
 MAX_ITEMS_PER_SOURCE = 15
@@ -43,6 +67,19 @@ def parse_today_time(time_str: str) -> datetime.datetime | None:
         return None
 
 
+def parse_iso_dt(iso_str: str) -> datetime.datetime | None:
+    if not iso_str:
+        return None
+    try:
+        normalized = iso_str.strip().replace("Z", "+00:00")
+        dt = datetime.datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(datetime.timezone.utc)
+    except Exception:
+        return None
+
+
 def is_junk_text(text: str) -> bool:
     low = text.lower().strip()
     junk_starts = (
@@ -62,6 +99,128 @@ def is_junk_text(text: str) -> bool:
         "источник:",
     )
     return any(low.startswith(prefix) for prefix in junk_starts)
+
+
+def normalize_tg_channel_url(url: str) -> str | None:
+    parsed = urlparse(url.strip())
+    host = parsed.netloc.lower().lstrip("www.")
+    if host not in {"t.me", "telegram.me"}:
+        return None
+
+    parts = [p for p in parsed.path.split("/") if p and p != "s"]
+    if not parts or parts[0].lower() in {"joinchat", "s"}:
+        return None
+
+    return f"https://t.me/s/{parts[0]}"
+
+
+def extract_tg_photo(msg_widget) -> str | None:
+    for selector in (".tgme_widget_message_photo_wrap", ".tgme_widget_message_grouped_layer"):
+        container = msg_widget.select_one(selector)
+        if not container:
+            continue
+        for el in container.find_all(style=True):
+            m = TG_PHOTO_BG_RE.search(el["style"])
+            if m:
+                return m.group(1).strip()
+        img = container.find("img", src=True)
+        if img:
+            return img["src"].strip()
+    return None
+
+
+def has_unwanted_tg_link(msg_widget, text: str, post_link: str) -> bool:
+    if LINK_PATTERN.search(text):
+        return True
+
+    text_el = msg_widget.select_one(".tgme_widget_message_text")
+    if text_el:
+        for a in text_el.find_all("a", href=True):
+            href = a["href"].strip()
+            if href and href != post_link:
+                return True
+
+    if msg_widget.select_one(".tgme_widget_message_link_preview"):
+        return True
+
+    return False
+
+
+def is_donation_or_card_post(text: str) -> bool:
+    lower = text.lower()
+    if CARD_PATTERN.search(text):
+        return True
+    return any(word in lower for word in DONATE_KEYWORDS)
+
+
+def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEMS_PER_SOURCE) -> list[dict]:
+    tg_url = normalize_tg_channel_url(source_cfg["url"])
+    if not tg_url:
+        return []
+
+    source_name = source_cfg.get("title") or urlparse(tg_url).path.strip("/").split("/")[-1]
+    resp = requests.get(tg_url, headers=HEADERS, timeout=25)
+    resp.raise_for_status()
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    items = []
+    seen_links = set()
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+
+    for msg in soup.select(".tgme_widget_message"):
+        text_el = msg.select_one(".tgme_widget_message_text")
+        if not text_el:
+            continue
+
+        for br in text_el.find_all("br"):
+            br.replace_with("\n")
+        raw_text = text_el.get_text("\n")
+        lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw_text.splitlines()]
+        clean_text = "\n".join(line for line in lines if line).strip()
+        if not clean_text or len(clean_text) < 12:
+            continue
+
+        link_el = msg.select_one("a.tgme_widget_message_date[href]")
+        post_link = link_el["href"].strip() if link_el else tg_url
+
+        if post_link in seen_links or post_link in known_links:
+            seen_links.add(post_link)
+            continue
+
+        if has_unwanted_tg_link(msg, clean_text, post_link):
+            continue
+        if is_donation_or_card_post(clean_text):
+            continue
+
+        time_el = msg.select_one("time[datetime]")
+        dt_utc = parse_iso_dt(time_el["datetime"]) if time_el and time_el.has_attr("datetime") else None
+        if dt_utc is None:
+            dt_utc = now_utc
+
+        img_url = extract_tg_photo(msg)
+        first_line = clean_text.splitlines()[0]
+        short_title = (first_line[:110] + "…") if len(first_line) > 110 else first_line
+        formatted_title = f"[{source_name}] {short_title}" if source_name else short_title
+
+        parts = []
+        if img_url:
+            parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
+        for line in clean_text.splitlines()[:10]:
+            parts.append(f"<p>{html.escape(line)}</p>")
+
+        seen_links.add(post_link)
+        items.append({
+            "full_title": formatted_title,
+            "link": post_link,
+            "description_html": "\n".join(parts),
+            "image_url": img_url,
+            "dt": dt_utc,
+        })
+
+        if len(items) >= limit:
+            break
+
+    return items
 
 
 def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[str, dict]:
@@ -95,11 +254,9 @@ def load_existing_items(xml_path: str, cutoff_utc: datetime.datetime) -> dict[st
                 except Exception:
                     dt_utc = None
 
-            # Если дата есть и она старше суток — отбрасываем
             if dt_utc is not None and dt_utc < cutoff_utc:
                 continue
 
-            # Если даты не было, ставим время чуть старше текущего запуска, чтобы запись дожила сутки
             if dt_utc is None:
                 dt_utc = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=12)
 
@@ -183,6 +340,9 @@ def looks_like_news_link(a_tag, full_url: str, base_netloc: str, base_path: str)
 
 
 def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEMS_PER_SOURCE):
+    if normalize_tg_channel_url(source_cfg.get("url", "")):
+        return extract_tg_items(source_cfg, known_links=known_links, limit=limit)
+
     page_url = source_cfg["url"]
     source_name = source_cfg.get("title") or urlparse(page_url).netloc
 
@@ -208,7 +368,6 @@ def extract_items(source_cfg: dict, known_links: set[str], limit: int = MAX_ITEM
         if not looks_like_news_link(a, full_url, base_netloc, base_path):
             continue
 
-        # Если новость уже сохранена в архиве за последние 24 часа — пропускаем повторный скачивающий запрос
         if full_url in known_links:
             seen_links.add(full_url)
             continue
@@ -264,7 +423,7 @@ def build_combined_rss(items: list) -> str:
 
     ET.SubElement(channel, "title").text = "Сводная RSS-лента"
     ET.SubElement(channel, "link").text = "https://strmweb.github.io/tgpost/all.xml"
-    ET.SubElement(channel, "description").text = "Объединённая лента новостей из всех добавленных сайтов (за последние 24 часа)"
+    ET.SubElement(channel, "description").text = "Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)"
     ET.SubElement(channel, "lastBuildDate").text = email.utils.format_datetime(
         datetime.datetime.now(datetime.timezone.utc)
     )
@@ -293,14 +452,12 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     cutoff_utc = now_utc - datetime.timedelta(hours=RETENTION_HOURS)
 
-    # 1. Загружаем все новости за последние 24 часа из текущего all.xml
     merged_by_link = load_existing_items(out_path, cutoff_utc)
     print(f"[INFO] Kept {len(merged_by_link)} existing items (< {RETENTION_HOURS}h old)")
 
     with open("feeds.json", "r", encoding="utf-8") as f:
         sources = json.load(f)
 
-    # 2. Собираем новые статьи со всех источников
     new_count = 0
     for src in sources:
         try:
