@@ -1,3 +1,4 @@
+import hashlib
 import html
 import json
 import os
@@ -9,6 +10,7 @@ import requests
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()
+LOCAL_FEED_PATH = os.path.join("docs", "all.xml")
 FEED_URL = "https://strmweb.github.io/tgpost/all.xml"
 STATE_FILE = "posted_links.json"
 
@@ -26,9 +28,27 @@ def load_posted() -> list[str]:
 
 
 def save_posted(links: list[str]) -> None:
-    trimmed = list(dict.fromkeys(links))[-1500:]
+    trimmed = list(dict.fromkeys(links))[-2000:]
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
+
+
+def make_text_fingerprint(title: str, body_text: str) -> str:
+    combined = f"{title} {body_text}".lower()
+    normalized = re.sub(r"[^a-zа-яіїєґ0-9]+", "", combined)
+    if len(normalized) < 25:
+        return ""
+    digest = hashlib.sha1(normalized[:300].encode("utf-8")).hexdigest()[:16]
+    return f"fp:{digest}"
+
+
+def load_feed_xml() -> bytes:
+    if os.path.exists(LOCAL_FEED_PATH) and os.path.getsize(LOCAL_FEED_PATH) > 0:
+        with open(LOCAL_FEED_PATH, "rb") as f:
+            return f.read()
+    resp = requests.get(FEED_URL, headers=HEADERS, timeout=25)
+    resp.raise_for_status()
+    return resp.content
 
 
 def parse_item(item_el: ET.Element) -> tuple[str, str, str | None, str | None, str]:
@@ -80,7 +100,7 @@ def parse_item(item_el: ET.Element) -> tuple[str, str, str | None, str | None, s
 
 def download_bytes(url: str, max_bytes: int) -> bytes | None:
     try:
-        r = requests.get(url, headers=HEADERS, timeout=30)
+        r = requests.get(url, headers=HEADERS, timeout=25)
         r.raise_for_status()
         if not r.content or len(r.content) > max_bytes:
             return None
@@ -236,9 +256,8 @@ def main() -> None:
     if not BOT_TOKEN or not CHANNEL_ID:
         raise RuntimeError("Не заданы BOT_TOKEN или CHANNEL_ID")
 
-    resp = requests.get(FEED_URL, headers=HEADERS, timeout=30)
-    resp.raise_for_status()
-    root = ET.fromstring(resp.content)
+    xml_bytes = load_feed_xml()
+    root = ET.fromstring(xml_bytes)
 
     posted_list = load_posted()
     posted_set = set(posted_list)
@@ -250,24 +269,43 @@ def main() -> None:
             entries.append(parsed)
 
     if not posted_list:
-        for _, link, _, _, _ in entries:
+        for title, link, _, _, body_text in entries:
+            fp = make_text_fingerprint(title, body_text)
             if link not in posted_set:
                 posted_list.append(link)
                 posted_set.add(link)
+            if fp and fp not in posted_set:
+                posted_list.append(fp)
+                posted_set.add(fp)
         save_posted(posted_list)
-        print(f"[SEED] Saved {len(posted_list)} initial links without posting archive.")
+        print(f"[SEED] Saved {len(posted_list)} initial keys without posting archive.")
         return
 
-    new_entries = [e for e in entries if e[1] not in posted_set]
+    new_entries = []
+    for entry in entries:
+        title, link, _, _, body_text = entry
+        fp = make_text_fingerprint(title, body_text)
+        if link in posted_set or (fp and fp in posted_set):
+            continue
+        new_entries.append(entry)
+
     print(f"[INFO] Found {len(new_entries)} new items.")
 
-    for title, link, img_url, video_url, body_text in reversed(new_entries):
+    for idx, (title, link, img_url, video_url, body_text) in enumerate(reversed(new_entries)):
+        fp = make_text_fingerprint(title, body_text)
+        if link in posted_set or (fp and fp in posted_set):
+            continue
+
         if send_to_channel(title, link, img_url, video_url, body_text):
             posted_list.append(link)
             posted_set.add(link)
+            if fp:
+                posted_list.append(fp)
+                posted_set.add(fp)
             save_posted(posted_list)
             print(f"[POSTED] {title}")
-            time.sleep(3.0)
+            if idx < len(new_entries) - 1:
+                time.sleep(1.6)
         else:
             print(f"[FAIL] Could not post: {title}")
 
