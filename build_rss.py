@@ -42,6 +42,14 @@ DONATE_KEYWORDS = (
     "перевод по номеру",
 )
 
+TG_SKIP_TEXTS = {
+    "preview channel",
+    "view in telegram",
+    "open in telegram",
+    "переглянути в telegram",
+    "открыть в telegram",
+}
+
 RETENTION_HOURS = 24
 MAX_ITEMS_PER_SOURCE = 15
 MAX_TOTAL_ITEMS = 300
@@ -115,17 +123,25 @@ def normalize_tg_channel_url(url: str) -> str | None:
 
 
 def extract_tg_photo(msg_widget) -> str | None:
-    for selector in (".tgme_widget_message_photo_wrap", ".tgme_widget_message_grouped_layer"):
+    for selector in (
+        ".tgme_widget_message_photo_wrap",
+        ".tgme_widget_message_grouped_layer",
+        ".tgme_widget_message_video_thumb",
+    ):
         container = msg_widget.select_one(selector)
         if not container:
             continue
         for el in container.find_all(style=True):
             m = TG_PHOTO_BG_RE.search(el["style"])
             if m:
-                return m.group(1).strip()
+                src = m.group(1).strip()
+                if "avatar" not in src.lower():
+                    return src
         img = container.find("img", src=True)
         if img:
-            return img["src"].strip()
+            src = img["src"].strip()
+            if "avatar" not in src.lower():
+                return src
     return None
 
 
@@ -172,12 +188,17 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
         if not text_el:
             continue
 
+        for junk_a in text_el.select("a.tgme_widget_message_owner_name, a.tgme_widget_message_from_name"):
+            junk_a.decompose()
+
         for br in text_el.find_all("br"):
             br.replace_with("\n")
         raw_text = text_el.get_text("\n")
         lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw_text.splitlines()]
-        clean_text = "\n".join(line for line in lines if line).strip()
-        if not clean_text or len(clean_text) < 12:
+        clean_lines = [line for line in lines if line and line.lower() not in TG_SKIP_TEXTS]
+        clean_text = "\n".join(clean_lines).strip()
+
+        if not clean_text or clean_text.lower() in TG_SKIP_TEXTS or len(clean_text) < 12:
             continue
 
         link_el = msg.select_one("a.tgme_widget_message_date[href]")
@@ -198,14 +219,14 @@ def extract_tg_items(source_cfg: dict, known_links: set[str], limit: int = MAX_I
             dt_utc = now_utc
 
         img_url = extract_tg_photo(msg)
-        first_line = clean_text.splitlines()[0]
-        short_title = (first_line[:110] + "…") if len(first_line) > 110 else first_line
+        first_line = clean_lines[0]
+        short_title = (first_line[:120] + "…") if len(first_line) > 120 else first_line
         formatted_title = f"[{source_name}] {short_title}" if source_name else short_title
 
         parts = []
         if img_url:
             parts.append(f'<p><img src="{html.escape(img_url)}" alt="" /></p>')
-        for line in clean_text.splitlines()[:10]:
+        for line in clean_lines:
             parts.append(f"<p>{html.escape(line)}</p>")
 
         seen_links.add(post_link)
