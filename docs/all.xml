@@ -4,7 +4,7 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 17 Dec 2026 01:31:19 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 01:45:59 +0000</lastBuildDate>
     <item>
       <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 03:29.</title>
       <link>https://t.me/StrategicaviationT/53150</link>
@@ -1843,23 +1843,6 @@
 &lt;p&gt;Приблизна ситуація в повітряному просторі України станом на 03:54.&lt;/p&gt;</description>
       <enclosure url="https://cdn4.telesco.pe/file/tuHE5eKMDTqNDna1KSnkyol5I5cU6v-UopMrQEw-W0Ut04KEoMq2CHB6D8YFRVjYrtVeHuRBkY-YYh5_jb0gJU9sgqm8jgJvYqymv1RJbKoMfq8Sb0KIoH1ylEQn_mCAk_tMspcyV0hV7arLQDhm23VGNK_q8bcwreDfJhu-JhsICzVnpjGQdlOQ6K9qsxJAw-_4UuG_TWbMcRKEtJSuS3_Xm85O48XYm3D9h2bbGTjICkzSEtD_5IpJjwaq8excEmwHXrHCg4nvjmd1EYPp6BNj_TQQMCm4tEq9NfGgUrwp3oqDjeMhdcemDXqbqWScD-ddPEvpGkPedJyIw65emQ.jpg" type="image/jpeg" />
       <pubDate>Wed, 16 Dec 2026 01:54:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Strategic Aviation] 📡 Дорозвідка повітряного простору на наявність ударних БпЛА.</title>
-      <link>https://t.me/StrategicaviationT/53045</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53045</guid>
-      <description>&lt;p&gt;📡&lt;/p&gt;
-&lt;p&gt;Дорозвідка повітряного простору на наявність ударних БпЛА.&lt;/p&gt;</description>
-      <pubDate>Wed, 16 Dec 2026 01:41:32 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Strategic Aviation] ⚠️ Реактивний БпЛА курсом на Житомир!</title>
-      <link>https://t.me/StrategicaviationT/53044</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53044</guid>
-      <description>&lt;p&gt;⚠️&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Житомир!&lt;/p&gt;
-&lt;p&gt;Висота 3500 метрів.&lt;/p&gt;</description>
-      <pubDate>Wed, 16 Dec 2026 01:31:47 +0000</pubDate>
     </item>
   </channel>
 </rss>
