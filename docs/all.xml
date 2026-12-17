@@ -4,7 +4,15 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 17 Dec 2026 01:07:14 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 01:16:02 +0000</lastBuildDate>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 03:11.</title>
+      <link>https://t.me/StrategicaviationT/53149</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53149</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/nm-8jW8LaGHgcH7ernUrWgzDhGVroeqa1iLnwe27O_WCg8KyTpEK8nUV1xhd6Ok2Xz6NvLn1VhdUL3Gvjjd6oCXNshg6oa_K6pIWuuUUMAvfPA_oJ7sYt-QOp_7ysvR4DxWNISfnRVyXmr5qAX7bWbP_slWz-X5oV0b3UG2BN7TPY-Yx9o3-azumhaTs4rBX8Ct7X7KM_uNgYQlKwPykL3pnpvhkT3g2gbzPRE5B-OVEawX4K5MYZiHlrcXgR9LUS0ZT_FpY0wceHXGDRytyo4bjb8Owu5TNSkdRyUDfTmdYwfkYgL1IH2h3B7mRmICpP4-MhkM7iri8Pq1abG1R9A.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/nm-8jW8LaGHgcH7ernUrWgzDhGVroeqa1iLnwe27O_WCg8KyTpEK8nUV1xhd6Ok2Xz6NvLn1VhdUL3Gvjjd6oCXNshg6oa_K6pIWuuUUMAvfPA_oJ7sYt-QOp_7ysvR4DxWNISfnRVyXmr5qAX7bWbP_slWz-X5oV0b3UG2BN7TPY-Yx9o3-azumhaTs4rBX8Ct7X7KM_uNgYQlKwPykL3pnpvhkT3g2gbzPRE5B-OVEawX4K5MYZiHlrcXgR9LUS0ZT_FpY0wceHXGDRytyo4bjb8Owu5TNSkdRyUDfTmdYwfkYgL1IH2h3B7mRmICpP4-MhkM7iri8Pq1abG1R9A.jpg" type="image/jpeg" />
+      <pubDate>Thu, 17 Dec 2026 01:12:36 +0000</pubDate>
+    </item>
     <item>
       <title>⚠️ Додатково новий реактивний БпЛА з Брянщини курсом на Семенівку, Чернігівщина.</title>
       <link>https://t.me/StrategicaviationT/53148</link>
@@ -1866,22 +1874,6 @@
 &lt;p&gt;Деталі : Близько 1:30 у Кропивницькому районі оголосили повітряну тривогу &amp;quot;жовтого рівня&amp;quot;.&lt;/p&gt;</description>
       <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/4/978434/6444d4750edaec1abccdfe0b60b1e588.jpeg?w=1200&amp;q=85&amp;stamp=1797383027" type="image/jpeg" />
       <pubDate>Wed, 16 Dec 2026 01:17:32 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Strategic Aviation] ⚠️</title>
-      <link>https://t.me/StrategicaviationT/53042</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53042</guid>
-      <description>&lt;p&gt;⚠️&lt;/p&gt;
-&lt;p&gt;Приблизна ситуація в повітряному просторі України станом на 03:11.&lt;/p&gt;</description>
-      <pubDate>Wed, 16 Dec 2026 01:14:25 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Strategic Aviation] ⚠️</title>
-      <link>https://t.me/StrategicaviationT/53041</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53041</guid>
-      <description>&lt;p&gt;⚠️&lt;/p&gt;
-&lt;p&gt;Приблизна ситуація в повітряному просторі України станом на 03:11.&lt;/p&gt;</description>
-      <pubDate>Wed, 16 Dec 2026 01:12:37 +0000</pubDate>
     </item>
   </channel>
 </rss>
