@@ -4,7 +4,18 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Fri, 18 Dec 2026 23:33:32 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 23:46:12 +0000</lastBuildDate>
+    <item>
+      <title>Рівненщина:</title>
+      <link>https://t.me/kudy_letyt/138085</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138085</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Сарни&lt;/p&gt;
+&lt;p&gt;Житомирщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Олевськ&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Запоріжжя&lt;/p&gt;</description>
+      <pubDate>Fri, 18 Dec 2026 23:38:49 +0000</pubDate>
+    </item>
     <item>
       <title>Влада повідомила про наслідки ворожої атаки на великий обласний центр</title>
       <link>https://tsn.ua/ukrayina/vlada-povidomyla-pro-naslidky-vorozoyi-ataky-na-velykyy-oblasnyy-tsentr-3247847.html</link>
@@ -3450,22 +3461,6 @@
 &lt;p&gt;Крім того, президент заявив, що Україна готова розглядати припинення вогню вздовж нинішньої лінії фронту як крок до зупинки бойових дій і переходу до переговорів.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/886/tsn-2814a636/thumbs/1200x630/51/6d/e4afaf09378c8074c6506fde5f5e6d51.jpg" type="image/jpeg" />
       <pubDate>Fri, 18 Dec 2026 14:27:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Безперервне перемир’я на Різдво та Новий рік: Зеленський розповів, чи є шанс на домовленість</title>
-      <link>https://tsn.ua/ukrayina/bezperervne-peremyria-na-rizdvo-ta-novyy-rik-zelenskyy-rozpoviv-chy-ye-shans-na-domovlenist-3247511.html</link>
-      <guid isPermaLink="true">https://tsn.ua/ukrayina/bezperervne-peremyria-na-rizdvo-ta-novyy-rik-zelenskyy-rozpoviv-chy-ye-shans-na-domovlenist-3247511.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/323/tsn-2814a636/thumbs/1200x630/86/fb/82bb18f0502b4c30ea078ccc742dfb86.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Чи буде тиша на фронті під час різдвяно-новорічних свят? Зеленський розповів про ініціативу безперервного перемир’я.&lt;/p&gt;
-&lt;p&gt;Президент Володимир Зеленський заявив, що Україна підтримує ідею безперервного перемир’я від 24 грудня до 8 січня. Цю ініціативу вже обговорили з американською переговорною групою, однак позитивних сигналів від Росії поки не надходило.&lt;/p&gt;
-&lt;p&gt;Про це глава держави розповів у відповідь на запитання журналістів.&lt;/p&gt;
-&lt;p&gt;«Ми піднімали це питання в розмові з американською переговорною групою. Я вважаю, що цей меседж Стів Віткофф вже міг передати російській стороні», — сказав Зеленський.&lt;/p&gt;
-&lt;p&gt;За словами президента, Віткофф пообіцяв порушити це питання під час контактів із російською стороною.&lt;/p&gt;
-&lt;p&gt;«Що стосується української сторони, ми підтримуємо таку пропозицію, але поки що відповідних рішень і сигналів, позитивних щодо цього, я не чув», — додав глава держави.&lt;/p&gt;
-&lt;p&gt;Нагадаємо, раніше ми повідомляли, що президент Франції Еммануель Макрон запропонував запровадити в Україні безперервне перемир’я на період різдвяно-новорічних свят — від 24 грудня до 8 січня. За його задумом, припинення бойових дій мало б охопити весь святковий період, щоб люди могли провести Різдво та Новий рік у спокої.&lt;/p&gt;
-&lt;p&gt;Офіс генпрокурора скерував до суду справу двох громадян України, які у листопаді 2025 року викрали у Відні 21-річного сина заступника мера Харкова, відібрали в нього криптовалюту на понад 200 тисяч доларів і спалили хлопця живцем у його автомобілі.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/323/tsn-2814a636/thumbs/1200x630/86/fb/82bb18f0502b4c30ea078ccc742dfb86.jpg" type="image/jpeg" />
-      <pubDate>Fri, 18 Dec 2026 14:26:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
