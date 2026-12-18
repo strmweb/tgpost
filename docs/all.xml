@@ -4,7 +4,19 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Fri, 18 Dec 2026 00:46:06 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 01:02:04 +0000</lastBuildDate>
+    <item>
+      <title>Росіяни вдарили по харчовому підприємству у Кривому Розі</title>
+      <link>https://www.pravda.com.ua/news/2026/12/18/8068291/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/18/8068291/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/7/0/979693/7067431858cbb458eb9fe8a697c24f69.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1797555289" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Росіяни у дві хвилі вдарили безпілотниками по підприємству з виробництва продуктів харчування у Кривому Розі.&lt;/p&gt;
+&lt;p&gt;Джерело : голова Ради оборони Кривого Рогу Олександр Вілкул&lt;/p&gt;
+&lt;p&gt;Пряма мова : &amp;quot;Ворог у дві хвилі атакував реактивними шахедами підприємство з виробництва продуктів харчування. Триває аварійно-рятувальна операція&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Російська армія 17 грудня атакувала Дніпро БпЛА : відомо про трьох постраждалих, виникла пожежа на парковці, пошкоджений храм.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/7/0/979693/7067431858cbb458eb9fe8a697c24f69.jpeg?w=1200&amp;q=85&amp;stamp=1797555289" type="image/jpeg" />
+      <pubDate>Fri, 18 Dec 2026 01:01:57 +0000</pubDate>
+    </item>
     <item>
       <title>Рубіо перестав відповідати на дзвінки Зеленського: Politico розкрило наслідки конфлікту з Трампом</title>
       <link>https://tsn.ua/politika/rubio-perestav-vidpovidaty-na-dzvinky-zelenskoho-politico-rozkrylo-naslidky-konfliktu-z-trampom-3246967.html</link>
@@ -4291,14 +4303,6 @@
 &lt;p&gt;до 95% — підприємства, критично важливі для Сил оборони, та окремі держпідприємства;&lt;/p&gt;
 &lt;p&gt;до 85% — установи, до складу яких входять національні спортивні збірні команди;&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/838/tsn-68a41e04dcd5a9f31ad7b42986ffb0f3/thumbs/1200x630/80/4e/41317bc49b5d4072553b8a703d0c4e80.jpeg" type="image/jpeg" />
-      <pubDate>Thu, 17 Dec 2026 09:25:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Олександра Садова</title>
-      <link>https://tsn.ua/authors/oleksandra-sadova</link>
-      <guid isPermaLink="true">https://tsn.ua/authors/oleksandra-sadova</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/599/tsn-51cb131e/thumbs/1200x630/7e/8c/095bc35410bc177b72eecb8bf6248c7e.jpg" alt="" /&gt;&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/599/tsn-51cb131e/thumbs/1200x630/7e/8c/095bc35410bc177b72eecb8bf6248c7e.jpg" type="image/jpeg" />
       <pubDate>Thu, 17 Dec 2026 09:25:00 +0000</pubDate>
     </item>
   </channel>
