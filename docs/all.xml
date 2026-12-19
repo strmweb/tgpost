@@ -4,7 +4,47 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Sat, 19 Dec 2026 00:01:52 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:16:09 +0000</lastBuildDate>
+    <item>
+      <title>Волинь:</title>
+      <link>https://t.me/kudy_letyt/138089</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138089</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Нововолинськ&lt;/p&gt;</description>
+      <pubDate>Sat, 19 Dec 2026 00:14:02 +0000</pubDate>
+    </item>
+    <item>
+      <title>Волинь:</title>
+      <link>https://t.me/kudy_letyt/138088</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138088</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Локачі&lt;/p&gt;</description>
+      <pubDate>Sat, 19 Dec 2026 00:12:42 +0000</pubDate>
+    </item>
+    <item>
+      <title>Волинь:</title>
+      <link>https://t.me/kudy_letyt/138087</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138087</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Турійськ&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Рожище&lt;/p&gt;
+&lt;p&gt;Чернігівщина:&lt;/p&gt;
+&lt;p&gt;БпЛА курсом на Чернігів&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Любеч&lt;/p&gt;
+&lt;p&gt;Полтавщина:&lt;/p&gt;
+&lt;p&gt;БпЛА курсом на Глобине&lt;/p&gt;
+&lt;p&gt;БпЛА курсом на Білики&lt;/p&gt;
+&lt;p&gt;Дніпропетровщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Дніпро повз Самар&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Запоріжжя&lt;/p&gt;</description>
+      <pubDate>Sat, 19 Dec 2026 00:06:06 +0000</pubDate>
+    </item>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 02:00.</title>
+      <link>https://t.me/StrategicaviationT/53291</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53291</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/bI5BU3mCgGcTY5_XYIBm1eG3zT3TuuPTg3BMmq6Hf2v96N6vyv7BQ1onqHpde4kNAkPrzj6M8pLfvpcyE92M_lnnGJptRfPuBCYaU_sZkOmf3G1aA9Fb3ajz0mBpb1iF3NdWSLXXDfq7iUeqgOFHiJJC4d21gLNQQQJ8KZEXQkN8HqK9qTYc6wlrJP3JSb60tjvFtXgYDSKygoZxE86Ccsk2HO3XJPmEeH-81nMeQkQR-GldxHCRH3_8sGMP-yj3fHoq552kJmBumxrNDHBTN--9KB_isQlA2Jk5fDVzjZP-7BcUc-f4uPfPoUTYlzo_aNyJ3NO3a2hps9radheByg.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/bI5BU3mCgGcTY5_XYIBm1eG3zT3TuuPTg3BMmq6Hf2v96N6vyv7BQ1onqHpde4kNAkPrzj6M8pLfvpcyE92M_lnnGJptRfPuBCYaU_sZkOmf3G1aA9Fb3ajz0mBpb1iF3NdWSLXXDfq7iUeqgOFHiJJC4d21gLNQQQJ8KZEXQkN8HqK9qTYc6wlrJP3JSb60tjvFtXgYDSKygoZxE86Ccsk2HO3XJPmEeH-81nMeQkQR-GldxHCRH3_8sGMP-yj3fHoq552kJmBumxrNDHBTN--9KB_isQlA2Jk5fDVzjZP-7BcUc-f4uPfPoUTYlzo_aNyJ3NO3a2hps9radheByg.jpg" type="image/jpeg" />
+      <pubDate>Sat, 19 Dec 2026 00:01:47 +0000</pubDate>
+    </item>
     <item>
       <title>Трамп розповів про плани зустрітися з Кім Чен Ином наступного року</title>
       <link>https://www.pravda.com.ua/news/2026/12/19/8068458/</link>
@@ -3350,69 +3390,6 @@
 &lt;p&gt;Він також підкреслив, що завершення війни відповідатиме інтересам усіх людей, які прагнуть миру.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/170/tsn-0b4bc102/thumbs/1200x630/b0/59/b5e3092aaf3a061cb2211ad20c1259b0.jpg" type="image/jpeg" />
       <pubDate>Fri, 18 Dec 2026 14:57:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Ще одна команда знялася з чемпіонату України з футболу через фінансові проблеми</title>
-      <link>https://tsn.ua/prosport/shche-odna-komanda-znialasia-z-chempionatu-ukrayiny-z-futbolu-cherez-finansovi-problemy-3247563.html</link>
-      <guid isPermaLink="true">https://tsn.ua/prosport/shche-odna-komanda-znialasia-z-chempionatu-ukrayiny-z-futbolu-cherez-finansovi-problemy-3247563.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/737/tsn-2814a636/thumbs/1200x630/2f/11/e0d3da3804cfd74a8bc6a5fc1d1a112f.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;&amp;quot;Олександрія-2&amp;quot; призупинила виступи у Другій лізі.&lt;/p&gt;
-&lt;p&gt;&amp;quot;Олександрія-2&amp;quot; / instagram.com/fco.youth&lt;/p&gt;
-&lt;p&gt;Футбольний клуб &amp;quot;Олександрія&amp;quot; призупинив діяльність своєї другої команди, яка виступала у Другій лізі.&lt;/p&gt;
-&lt;p&gt;Про це повідомила пресслужба &amp;quot;містян&amp;quot;.&lt;/p&gt;
-&lt;p&gt;Зазначається, що причиною такого рішення стали фінансові проблеми клубу, спричинені війною та складною економічною ситуацією.&lt;/p&gt;
-&lt;p&gt;&amp;quot;Через війну та складну економічну ситуацію в країні наш клуб переживає непрості часи. Порушення експортної логістики та труднощі в аграрному секторі призвели до суттєвих фінансових втрат.&lt;/p&gt;
-&lt;p&gt;За таких умов ми змушені ухвалити важке, але вимушене рішення — призупинити діяльність команди &amp;quot;Олександрія-2&amp;quot; у Другій лізі чемпіонату України. Наразі клуб не має достатніх ресурсів, щоб забезпечувати її роботу на належному рівні.&lt;/p&gt;
-&lt;p&gt;Це рішення далося нам нелегко, адже &amp;quot;Олександрія-2&amp;quot; допомагала молодим гравцям здобувати перший досвід у головній команді. Нашими пріоритетами залишаються головна команда, U-19 та дитячо-юнацька академія.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/737/tsn-2814a636/thumbs/1200x630/2f/11/e0d3da3804cfd74a8bc6a5fc1d1a112f.jpg" type="image/jpeg" />
-      <pubDate>Fri, 18 Dec 2026 14:55:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Зірка "Парочки слідчих" уперше заговорила про бойфренда і викрила одну брехню про особисте життя</title>
-      <link>https://tsn.ua/glamur/zirka-parochky-slidchykh-upershe-zahovoryla-pro-boyfrenda-i-vykryla-odnu-brekhniu-pro-osobyste-zyttia-3247559.html</link>
-      <guid isPermaLink="true">https://tsn.ua/glamur/zirka-parochky-slidchykh-upershe-zahovoryla-pro-boyfrenda-i-vykryla-odnu-brekhniu-pro-osobyste-zyttia-3247559.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/976/tsn-2814a636/thumbs/1200x630/80/9c/d4ce622b6c2889cdd3c816e622649c80.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Акторка пояснила, чому не показує обранця публіці.&lt;/p&gt;
-&lt;p&gt;Тамара Антропова / © instagram.com/antropovatamara&lt;/p&gt;
-&lt;p&gt;Українська акторка Тамара Антропова , відома за серіалом «Парочка слідчих», уперше привідкрила завісу особистого життя.&lt;/p&gt;
-&lt;p&gt;Артистка підтвердила, що має коханого, однак одразу пояснила, чому не збирається знайомити публіку зі своїм обранцем. В інтерв’ю журналістці Аліні Доротюк знаменитість дала зрозуміти, що свідомо не виносить романтичні стосунки на загал. За її словами, чоловік не належить до публічної сфери, тому вона не хоче наражати його на зайву увагу.&lt;/p&gt;
-&lt;p&gt;Під час розмови Антропова також відреагувала на чутки про нібито пережите колись розлучення. Акторка здивувалася такій інформації та наголосила, що ніколи не перебувала в офіційному шлюбі.&lt;/p&gt;
-&lt;p&gt;«Розлучена? Ні, я ніколи не була заміжня. Та ви що, а з ким же ж я розлучилася? Але говоріть, мені однаково. Звичайно, є (стосунки — прим. ред.) Але це особисте життя. Оберігаю, бо я не готова, щоб на ньому хтось танцював. До того ж ти залучаєш іншу людину в цю історію. А чи готова вона до такої уваги? Ні, особисте життя, на мою думку, має бути тихим, спокійним. Ніхто не має знати, що у тебе в ліжку й гаманці», — пояснила Тамара.&lt;/p&gt;
-&lt;p&gt;Водночас акторка не стала розкривати жодних подробиць роману. Вона лише ще раз підкреслила, що чужі припущення щодо її приватного життя її не турбують.&lt;/p&gt;
-&lt;p&gt;«Це непублічна людина. Мені однаково: хай думають все, що захочуть. Головне — це моя історія», — додала артистка.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/976/tsn-2814a636/thumbs/1200x630/80/9c/d4ce622b6c2889cdd3c816e622649c80.jpg" type="image/jpeg" />
-      <pubDate>Fri, 18 Dec 2026 14:54:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>ЦПК просить дисциплінарну комісію покарати Ковальського, який не реєструє справу проти Арахамії</title>
-      <link>https://www.pravda.com.ua/news/2026/12/18/8068381/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/18/8068381/</guid>
-      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/e/980015/6e8d5f0a3d923bf0f11e21a5ada3d378.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1797604153" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Центр протидії корупції подав скаргу до Кваліфікаційно-дисциплінарної комісії прокурорів щодо звільнення в.о. генпрокурора Антона Ковальського, який не реєструє справу проти глави фракції &amp;quot;Слуга народу&amp;quot; Давида Арахамії.&lt;/p&gt;
-&lt;p&gt;Дослівно: &amp;quot;Вже півтора місяця він не виконує рішення ВАКС про реєстрацію провадження проти голови фракції &amp;quot;Слуга народу&amp;quot; Давида Арахамії.&lt;/p&gt;
-&lt;p&gt;Тому ЦПК звернувся до КДКП із дисциплінарною скаргою на Ковальського за невиконання рішення суду&amp;quot;.&lt;/p&gt;
-&lt;p&gt;Деталі: У ЦПК вимагають р озпочати дисциплінарне провадження проти Ковальського.&lt;/p&gt;
-&lt;p&gt;Відсторонити його від виконання обовʼязків генпрокурора на час розгляду дисциплінарної справи.&lt;/p&gt;
-&lt;p&gt;Притягнути Ковальського до дисциплінарної відповідальності та накласти стягнення у вигляді звільнення з посади в органах прокуратури.&lt;/p&gt;
-&lt;p&gt;Громадська організація нагадує , що невиконання в.о. генпрокурора рішення суду закон передбачає покарання до 8 років тюрми з позбавленням права обіймати певні посади до 3 років.&lt;/p&gt;</description>
-      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/e/980015/6e8d5f0a3d923bf0f11e21a5ada3d378.jpeg?w=1200&amp;q=85&amp;stamp=1797604153" type="image/jpeg" />
-      <pubDate>Fri, 18 Dec 2026 14:45:59 +0000</pubDate>
-    </item>
-    <item>
-      <title>У джинсовому костюмі та з вінтажною Fendi: Ріанна підкорила новим модним виходом</title>
-      <link>https://tsn.ua/lady/news/show-biznes/u-dzynsovomu-kostiumi-ta-z-vintaznoiu-fendi-rianna-pidkoryla-novym-modnym-vykhodom-3247551.html</link>
-      <guid isPermaLink="true">https://tsn.ua/lady/news/show-biznes/u-dzynsovomu-kostiumi-ta-z-vintaznoiu-fendi-rianna-pidkoryla-novym-modnym-vykhodom-3247551.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/379/tsn-2814a636/thumbs/1200x630/a9/d7/6513af7a004d2a7af0f136e8f9cfd7a9.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Цього разу співачка привернула увагу незвичним поєднанням вінтажних речей і яскравого відтінку.&lt;/p&gt;
-&lt;p&gt;Ріанна знову лише однією своєю появою на публіці здається започаткувала новий тренд і окрім вже оглошеного кольору 2027 року , додала ще одну позицію — лимонно-жовтий відтінок.&lt;/p&gt;
-&lt;p&gt;Співачку заскочили фотографи в Беверлі-Гіллз, а її образ був дійсно ніжним, милим та цікавим. Зірка одягла чорну вінтажну футболку з туру «Rock N Roll Caravan» 1987 року гурту Tom Petty &amp;amp; the Heartbreakers, а також поєднала джинсову куртку та штани. Однак це був не звичайний комплект із деніму, адже Ріанна обрала куртку з ефектним пухнастим оздобленням насиченого жовтого кольору на комірі та манжетах.&lt;/p&gt;
-&lt;p&gt;Але на цьому співачка не зупинилася і додала до свого образу ще кілька яскраво-жовтих акцентів, зокрема взула босоніжки та прямокутні сонцезахисні окуляри Balenciaga. А ось у ріці суперзірка несла справжній скарб — вінтажну сумку Fendi Baguette з лелітками. У вухах у Ріанни були великі сережки-кільця, а волосся воні зібрала у кілька пучків та прикрасила блискітками.&lt;/p&gt;
-&lt;p&gt;Нагадаємо, що також велика шанувальниця сумок Fendi Baguette Кетрін Зета-Джонс , адже вона одного разу зізналась, що має величезну їх колекцію.&lt;/p&gt;
-&lt;p&gt;Молодша дочка короля Філіпа VI та королеви Летиції розпочинає свої навчальні канікули цієї суботи і повернеться до Парижа лише 11 січня.&lt;/p&gt;
-&lt;p&gt;В Україні обговорюють можливість святкового перемир’я з Росією, але Київ хоче піти далі й не повертатися до бойових дій після свят. Володимир Зеленський уже озвучив Дональду Трампу свою пропозицію.&lt;/p&gt;
-&lt;p&gt;Володимир Зеленський / © Associated Press&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/379/tsn-2814a636/thumbs/1200x630/a9/d7/6513af7a004d2a7af0f136e8f9cfd7a9.jpg" type="image/jpeg" />
-      <pubDate>Fri, 18 Dec 2026 14:42:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
