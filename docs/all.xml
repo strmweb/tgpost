@@ -4,7 +4,14 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Sun, 20 Dec 2026 15:31:35 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:46:26 +0000</lastBuildDate>
+    <item>
+      <title>⚠️ 1х борт Ту-95мс здійснив посадку на аеродром «Енгельс-2», ще 1 здійснить найближчим часом.</title>
+      <link>https://t.me/StrategicaviationT/53497</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53497</guid>
+      <description>&lt;p&gt;Ймовірно будуть проходити спорядження крилатими ракетами.&lt;/p&gt;</description>
+      <pubDate>Sun, 20 Dec 2026 15:33:28 +0000</pubDate>
+    </item>
     <item>
       <title>Сенат США провалив голосування за оборонний бюджет, де були гроші для України</title>
       <link>https://www.pravda.com.ua/news/2026/12/20/8068626/</link>
@@ -4019,13 +4026,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/138314</guid>
       <description>&lt;p&gt;БпЛА курсом на Боратин&lt;/p&gt;</description>
       <pubDate>Sun, 20 Dec 2026 02:47:16 +0000</pubDate>
-    </item>
-    <item>
-      <title>Волинь:</title>
-      <link>https://t.me/kudy_letyt/138313</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/138313</guid>
-      <description>&lt;p&gt;БпЛА курсом на Луцьк&lt;/p&gt;</description>
-      <pubDate>Sun, 20 Dec 2026 02:46:48 +0000</pubDate>
     </item>
   </channel>
 </rss>
