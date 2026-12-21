@@ -4,7 +4,14 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Mon, 21 Dec 2026 02:43:17 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 02:46:14 +0000</lastBuildDate>
+    <item>
+      <title>Запорізька область:</title>
+      <link>https://t.me/kudy_letyt/138462</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138462</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Запоріжжя&lt;/p&gt;</description>
+      <pubDate>Mon, 21 Dec 2026 02:43:35 +0000</pubDate>
+    </item>
     <item>
       <title>Папа Римський закликав Україну та Росію дотриматися різдвяно-новорічного перемир'я</title>
       <link>https://www.pravda.com.ua/news/2026/12/21/8068658/</link>
@@ -3520,14 +3527,6 @@
 &lt;p&gt;Сили оборони провели скоординовану спецоперацію та зафіксували понад 20 влучань по залізничній частині, зокрема в арку і вразливу зону амортизатора. Також уражено ворожу ППО («Панцир», С-400). Удар завдавали засобами українського виробництва. Сполучення з окупованим Кримом зупинено.&lt;/p&gt;</description>
       <enclosure url="https://cdn4.telesco.pe/file/pZsaRsAr2CnjM590DOj6-6cmviH_WEvqm6_C-QMFlPCUy74cb4bLLokxdgKWn-V51mPfbTrFcSFBMcyFRs_nHtJJOKnElfMyduuxrm66wp-FQQKjtZtkzY_PirvxkkEjqbe49zwJptWtksr6hH8WSQ4pMg0MRU-A7suCFupOWBVxxKuIxhZiIpo_MConBc8EB-7cNvpfI3AJOIfUMIRHj_AhYnzmL6v-WE51IfXXrvplOtZuaxFtOhb-gDECPgDe3VmvU64lE_sxSBa0EzcPmTCZq9H6LdIzHfjHS98iiMaxyhi7MSFqTRIcarkdm9dtogOlCOrQyCsGci-J2F0Lnw.jpg" type="image/jpeg" />
       <pubDate>Sun, 20 Dec 2026 13:18:25 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 15:15.</title>
-      <link>https://t.me/StrategicaviationT/53487</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53487</guid>
-      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/HI7Bq858ejx44LLnKmDP5erRUF12QB4aA5Fz7fX5NF-E4kVoixEaWxi-Knl7KlupU-S1YedjVe1CwqkodSYUX12d3EUdM2CFNuTI9ijz8M8eejYh-CIK9s0LK89orWK4z2wSbrlJ06IgrAY05iMbl55FbvHqdlgrBLRUYOXrHoiZZkfqhDkaKtA-LcbpmbZKeFB0Sloh-5Mhv_XnoDN6hjEUH0zX4_V3cfJ9e0LeLAw1aZdJa4xZxT4bJ2d03s204nioaemS5BCUNJtpna7WkXwcZfcQPdaalBgZUL9gv9OE41mtXkwqfGH-acFwJL10If9xDSwWuhnd8Psx-YunUQ.jpg" alt="" /&gt;&lt;/p&gt;</description>
-      <enclosure url="https://cdn4.telesco.pe/file/HI7Bq858ejx44LLnKmDP5erRUF12QB4aA5Fz7fX5NF-E4kVoixEaWxi-Knl7KlupU-S1YedjVe1CwqkodSYUX12d3EUdM2CFNuTI9ijz8M8eejYh-CIK9s0LK89orWK4z2wSbrlJ06IgrAY05iMbl55FbvHqdlgrBLRUYOXrHoiZZkfqhDkaKtA-LcbpmbZKeFB0Sloh-5Mhv_XnoDN6hjEUH0zX4_V3cfJ9e0LeLAw1aZdJa4xZxT4bJ2d03s204nioaemS5BCUNJtpna7WkXwcZfcQPdaalBgZUL9gv9OE41mtXkwqfGH-acFwJL10If9xDSwWuhnd8Psx-YunUQ.jpg" type="image/jpeg" />
-      <pubDate>Sun, 20 Dec 2026 13:16:57 +0000</pubDate>
     </item>
   </channel>
 </rss>
