@@ -4,7 +4,15 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 00:31:35 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:46:27 +0000</lastBuildDate>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 02:39.</title>
+      <link>https://t.me/StrategicaviationT/53706</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53706</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/Ql9L7vICSBZVaCjiLBL8EkOY6xhe6H_9CXXkJQVM1wRKyRnzpQwyufKjLmP9JO9wgnlZGQ4og-mzlJix9tqUqhW5jY0EfvDwFC-8uCWSh7oxOmRmg_GfcIhV96lFBbS1EM39JIY2giMXsiy3cOAwvgM0miFhh_ZpS1R8ksDQ9G0WpsEynV0CQn_22b6dPaNUuiH3-YLrfmVxFklCoWfLhSRqmbQoP7IKYO8r0_3OY3b_1nNRvaMswQXrQcUahHlP_RmCcWUETN7eXnWbu5XWUxFnbQ101KY1rRmPT5MXUT--A48EWYvOTz2e3KjvGw8btnokHRky_1AK1X-AKCQx5w.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/Ql9L7vICSBZVaCjiLBL8EkOY6xhe6H_9CXXkJQVM1wRKyRnzpQwyufKjLmP9JO9wgnlZGQ4og-mzlJix9tqUqhW5jY0EfvDwFC-8uCWSh7oxOmRmg_GfcIhV96lFBbS1EM39JIY2giMXsiy3cOAwvgM0miFhh_ZpS1R8ksDQ9G0WpsEynV0CQn_22b6dPaNUuiH3-YLrfmVxFklCoWfLhSRqmbQoP7IKYO8r0_3OY3b_1nNRvaMswQXrQcUahHlP_RmCcWUETN7eXnWbu5XWUxFnbQ101KY1rRmPT5MXUT--A48EWYvOTz2e3KjvGw8btnokHRky_1AK1X-AKCQx5w.jpg" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 00:40:52 +0000</pubDate>
+    </item>
     <item>
       <title>США висунули ультиматум Європі задля гарантій безпеки Україні – ЗМІ</title>
       <link>https://www.pravda.com.ua/news/2026/12/22/8068816/</link>
@@ -3378,15 +3386,6 @@
 &lt;p&gt;Обмеження споживання електроенергії застосовуватимуть протягом усієї доби.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/666/tsn-2814a636/thumbs/1200x630/ee/cb/a66f48525c08451d0020cbeb4abccbee.jpg" type="image/jpeg" />
       <pubDate>Mon, 21 Dec 2026 14:42:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠ Група КАБів курсом на Запоріжжя\околиці!</title>
-      <link>https://t.me/StrategicaviationT/53635</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53635</guid>
-      <description>&lt;p&gt;Підліт до міста за 5 хвилин.&lt;/p&gt;
-&lt;p&gt;⚠️&lt;/p&gt;
-&lt;p&gt;Додатково новий борт Су-34 летить на пуски КАБів по Запоріжжю!&lt;/p&gt;</description>
-      <pubDate>Mon, 21 Dec 2026 14:41:46 +0000</pubDate>
     </item>
   </channel>
 </rss>
