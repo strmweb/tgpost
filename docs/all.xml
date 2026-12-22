@@ -4,7 +4,13 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 00:01:57 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:16:18 +0000</lastBuildDate>
+    <item>
+      <title>Дорозвідка по БпЛА</title>
+      <link>https://t.me/kudy_letyt/138672</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/138672</guid>
+      <pubDate>Tue, 22 Dec 2026 00:09:39 +0000</pubDate>
+    </item>
     <item>
       <title>Сумщина:</title>
       <link>https://t.me/kudy_letyt/138671</link>
@@ -3376,14 +3382,6 @@
 &lt;p&gt;Житомирщина:&lt;/p&gt;
 &lt;p&gt;Дорозвідка по БпЛА&lt;/p&gt;</description>
       <pubDate>Mon, 21 Dec 2026 14:40:30 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠ Група КАБів (2х) залітають до Запоріжжя курсом на Острів Хортиця\центр!</title>
-      <link>https://t.me/StrategicaviationT/53633</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53633</guid>
-      <description>&lt;p&gt;⚠️&lt;/p&gt;
-&lt;p&gt;Додатково новий борт Су-34 заходить на пуски КАБів по Запоріжжю!&lt;/p&gt;</description>
-      <pubDate>Mon, 21 Dec 2026 14:39:04 +0000</pubDate>
     </item>
   </channel>
 </rss>
