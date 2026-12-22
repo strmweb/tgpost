@@ -4,7 +4,15 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 02:01:54 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 02:16:22 +0000</lastBuildDate>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 04:09.</title>
+      <link>https://t.me/StrategicaviationT/53709</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53709</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/sryiCsdrHIlywf3P6Ba1opTSquANFxfOuVqcAhFW_8r3i2fYyIdrMv8VI5ggsKeeoqUUek65UM9dJUkKdtLQoVnq4hlRLCZUijtsL5zBIs7aaEsxlD8JTVJX9yxgSJ-e0Shq62JjJchmvVMEhMkT0ZxjZGQaTd3hBXC9GY0CQ3TOqtJM8JFNukOnCzz9Bkrkzd1stsCpwCXu9b62AYSGppsC41xA1qXQXYdket0ZdHym6sSpUmjfTrxXKf5DYz3SdQgvX1UagnBSfU5HOmpqP_h1u4j0vo3Evb8cJr_QajVHWXT41AJVrabs9CEfddLUZMBAk9DaXzT8fDdlmMk9fg.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/sryiCsdrHIlywf3P6Ba1opTSquANFxfOuVqcAhFW_8r3i2fYyIdrMv8VI5ggsKeeoqUUek65UM9dJUkKdtLQoVnq4hlRLCZUijtsL5zBIs7aaEsxlD8JTVJX9yxgSJ-e0Shq62JjJchmvVMEhMkT0ZxjZGQaTd3hBXC9GY0CQ3TOqtJM8JFNukOnCzz9Bkrkzd1stsCpwCXu9b62AYSGppsC41xA1qXQXYdket0ZdHym6sSpUmjfTrxXKf5DYz3SdQgvX1UagnBSfU5HOmpqP_h1u4j0vo3Evb8cJr_QajVHWXT41AJVrabs9CEfddLUZMBAk9DaXzT8fDdlmMk9fg.jpg" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 02:10:35 +0000</pubDate>
+    </item>
     <item>
       <title>Супутникові знімки: на Ільському НПЗ українські удари знищили резервуари</title>
       <link>https://www.pravda.com.ua/news/2026/12/21/8068758/</link>
@@ -3425,13 +3433,6 @@
 &lt;p&gt;«Недалечко хочу переїхати. Хочу там залишитися, але це занадто великий дім. Я хочу будинок. Я вже років 11 за містом живу, і мені там спокійніше. Навіть не з приводу того, що зараз війна, а з приводу того, що там менше людей, природна. Там просто якийсь спокій і затишок», — зізналась артистка.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/492/tsn-1284f5ef/thumbs/1200x630/43/c3/9baff2808fb9a2c88348879aefb5c343.jpg" type="image/jpeg" />
       <pubDate>Mon, 21 Dec 2026 14:48:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Хмельниччина:</title>
-      <link>https://t.me/kudy_letyt/138573</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/138573</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Гриців&lt;/p&gt;</description>
-      <pubDate>Mon, 21 Dec 2026 14:46:44 +0000</pubDate>
     </item>
   </channel>
 </rss>
