@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 01:16:39 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:31:45 +0000</lastBuildDate>
+    <item>
+      <title>Reuters: Союзники по НАТО перекидають у Румунію антидронові засоби через атаки у Чорному морі</title>
+      <link>https://www.pravda.com.ua/news/2026/12/22/8068818/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/22/8068818/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/5/c/981765/5c70a5fd67c3f2f63df96cde69a60889.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1797902940" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;За даними Reuters, упродовж останніх тижнів члени НАТО розгорнули в Румунії засоби протиповітряної оборони для протидії дронам після серії ударів російських дронів по торгових суднах у територіальних водах Чорного моря або поблизу них.&lt;/p&gt;
+&lt;p&gt;Джерело : Reuters із посиланням на джерела&lt;/p&gt;
+&lt;p&gt;Деталі : У п&amp;#x27;ятницю три судна зазнали ударів безпілотників, запущених Росією з Кримського півострова, заявив президент Румунії Нікушор Дан.&lt;/p&gt;
+&lt;p&gt;У публікації зазначають, що це останній із серії ударів біля берегів країн-членів НАТО – Румунії та Болгарії, внаслідок яких із жовтня загинули або зникли безвісти десятки моряків, що стало випробуванням для східного флангу НАТО.&lt;/p&gt;
+&lt;p&gt;Москва не відреагувала на звинувачення, але неодноразово заперечувала, що націлює свої атаки на сусідів України.&lt;/p&gt;
+&lt;p&gt;Румунія має спільний кордон з Україною протяжністю 614 км і неодноразово повідомляла про вторгнення російських дронів у свій повітряний простір з часу повномасштабного вторгнення Москви в Україну.&lt;/p&gt;
+&lt;p&gt;На початку цього року Румунія почала збивати дрони, які заходили в її повітряний простір. Вона збила щонайменше сім таких БпЛА.&lt;/p&gt;
+&lt;p&gt;Джерело в уряді повідомило Reuters, що, ймовірно, у п&amp;#x27;ятницю було збито восьмий дрон, хоча підтвердження цьому немає.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/5/c/981765/5c70a5fd67c3f2f63df96cde69a60889.jpeg?w=1200&amp;q=85&amp;stamp=1797902940" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 01:31:34 +0000</pubDate>
+    </item>
     <item>
       <title>Росіяни штурмують електрички до Криму: після пошкодження мосту пасажири намагаються дістатися півострова (відео)</title>
       <link>https://tsn.ua/ukrayina/rosiiany-shturmuiut-elektrychky-do-krymu-pislia-poshkodzennia-mostu-pasazyry-namahaiutsia-distatysia-pivostrova-video-3249883.html</link>
@@ -3402,13 +3418,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/138571</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Любар&lt;/p&gt;</description>
       <pubDate>Mon, 21 Dec 2026 14:44:27 +0000</pubDate>
-    </item>
-    <item>
-      <title>Житомирщина:</title>
-      <link>https://t.me/kudy_letyt/138570</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/138570</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Баранівку з Хмельниччини&lt;/p&gt;</description>
-      <pubDate>Mon, 21 Dec 2026 14:44:19 +0000</pubDate>
     </item>
   </channel>
 </rss>
