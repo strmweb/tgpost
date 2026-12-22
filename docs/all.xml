@@ -4,7 +4,15 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 01:31:45 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:46:11 +0000</lastBuildDate>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 03:41.</title>
+      <link>https://t.me/StrategicaviationT/53707</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/53707</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/K_NeOtdG6nYWsoU2ZyqlAwoIhTrtbdz4ZzmixleVU-5UgqZ6YBbCIWBjS3Q1uSnn19WFMLhX44z7hZ_TDNrfZjakJO5liF4w2nOBnIVPTIfS3tB1nottkabtfeKVl5TfCdv5LjQ1EqSUgtTkBrnU3OHNGAq-JI2v6rE-4HwlXFI3x5KCJy-ZpErRijI5C6G3pJiSO41AnzobiPQFY12921s--9aLkNXJX1vIvedwOvn5SRB_pzshpH3Uslrd-2B6Dnoe8xFWykhY2_N2Y5feh4idy7fqWLGUgPGhAgarFT9g8UzsWJMLCbPVqOd022-eTFGIGV3yvvI1iNkxNeFncQ.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/K_NeOtdG6nYWsoU2ZyqlAwoIhTrtbdz4ZzmixleVU-5UgqZ6YBbCIWBjS3Q1uSnn19WFMLhX44z7hZ_TDNrfZjakJO5liF4w2nOBnIVPTIfS3tB1nottkabtfeKVl5TfCdv5LjQ1EqSUgtTkBrnU3OHNGAq-JI2v6rE-4HwlXFI3x5KCJy-ZpErRijI5C6G3pJiSO41AnzobiPQFY12921s--9aLkNXJX1vIvedwOvn5SRB_pzshpH3Uslrd-2B6Dnoe8xFWykhY2_N2Y5feh4idy7fqWLGUgPGhAgarFT9g8UzsWJMLCbPVqOd022-eTFGIGV3yvvI1iNkxNeFncQ.jpg" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 01:42:11 +0000</pubDate>
+    </item>
     <item>
       <title>Reuters: Союзники по НАТО перекидають у Румунію антидронові засоби через атаки у Чорному морі</title>
       <link>https://www.pravda.com.ua/news/2026/12/22/8068818/</link>
@@ -3411,13 +3419,6 @@
 &lt;p&gt;💬&lt;/p&gt;
 &lt;p&gt;202 тис. грн — на оплату праці помічників замість нинішніх 146 тис. грн.&lt;/p&gt;</description>
       <pubDate>Mon, 21 Dec 2026 14:45:03 +0000</pubDate>
-    </item>
-    <item>
-      <title>Житомирщина:</title>
-      <link>https://t.me/kudy_letyt/138571</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/138571</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Любар&lt;/p&gt;</description>
-      <pubDate>Mon, 21 Dec 2026 14:44:27 +0000</pubDate>
     </item>
   </channel>
 </rss>
