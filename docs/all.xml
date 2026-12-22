@@ -4,7 +4,22 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 01:54:22 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 02:01:54 +0000</lastBuildDate>
+    <item>
+      <title>Супутникові знімки: на Ільському НПЗ українські удари знищили резервуари</title>
+      <link>https://www.pravda.com.ua/news/2026/12/21/8068758/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/21/8068758/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/6/981487/66ed8a5b85252947151595b6d5455d71.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1797863425" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Удар українських дронів по Ільському нафтопереробному заводу в Краснодарському краї РФ вночі 19 грудня знищив щонайменше два резервуари з паливом.&lt;/p&gt;
+&lt;p&gt;Джерело: супутникові знімки, які наводить Радіо Свобода&lt;/p&gt;
+&lt;p&gt;Деталі: В Генштабі ЗСУ заявили, що це була дев&amp;#x27;ята атака на Ільський НПЗ за 2026 рік.&lt;/p&gt;
+&lt;p&gt;Ільський нафтопереробний завод – один із найбільших на півдні Росії.&lt;/p&gt;
+&lt;p&gt;Його продукція використовується, зокрема, для забезпечення потреб збройних сил РФ.&lt;/p&gt;
+&lt;p&gt;У суботу 19 грудня Сили оборони України уразили нафтопереробний завод &amp;quot;Ільський&amp;quot; , який забезпечує пальним російську армію.&lt;/p&gt;
+&lt;p&gt;В ніч на 16 листопада підрозділи Сил оборони України також уразили цей завод.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/6/981487/66ed8a5b85252947151595b6d5455d71.jpeg?w=1200&amp;q=85&amp;stamp=1797863425" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 02:01:39 +0000</pubDate>
+    </item>
     <item>
       <title>фото Через російські удари в Запоріжжі зросла кількість поранених</title>
       <link>https://www.pravda.com.ua/news/2026/12/22/8068819/</link>
@@ -3417,12 +3432,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/138573</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Гриців&lt;/p&gt;</description>
       <pubDate>Mon, 21 Dec 2026 14:46:44 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠ Група КАБів залітає до Запоріжжя курсом на Острів Хортиця\центр!</title>
-      <link>https://t.me/StrategicaviationT/53637</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53637</guid>
-      <pubDate>Mon, 21 Dec 2026 14:46:21 +0000</pubDate>
     </item>
   </channel>
 </rss>
