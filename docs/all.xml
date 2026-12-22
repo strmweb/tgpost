@@ -4,7 +4,19 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Tue, 22 Dec 2026 04:16:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 04:31:43 +0000</lastBuildDate>
+    <item>
+      <title>Окупанти заявили про атаку на міст у Генічеську</title>
+      <link>https://www.pravda.com.ua/news/2026/12/22/8068822/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/22/8068822/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/0/981789/606b2d864d6604722fd5a2f07de15f5b.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1797912817" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Окупанти повідомили про атаку на міст на Арабатській стрілці в Генічеську і перекриття руху транспорту мостом.&lt;/p&gt;
+&lt;p&gt;Джерело : гауляйтер ТОТ Херсонщини Володимир Сальдо&lt;/p&gt;
+&lt;p&gt;Пряма мова Сальдо: &amp;quot;Сьогодні вночі (у ніч на 22 грудня – ред.) противник знову атакував міст на Арабатській стрілці в Генічеську&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Деталі : Гауляйтер зазначив, що удар був здійснений 10 безпілотниками. За його словами &amp;quot;наразі рух транспорту мостом тимчасово призупинен о &amp;quot;.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/0/981789/606b2d864d6604722fd5a2f07de15f5b.jpeg?w=1200&amp;q=85&amp;stamp=1797912817" type="image/jpeg" />
+      <pubDate>Tue, 22 Dec 2026 04:31:27 +0000</pubDate>
+    </item>
     <item>
       <title>"Обстановка погіршується": в ОВА повідомили, скільки дітей потрібно евакуювати з Донеччини</title>
       <link>https://www.pravda.com.ua/news/2026/12/22/8068821/</link>
@@ -3468,12 +3480,6 @@
 &lt;p&gt;Однак епігенетичний годинник — не буквальний лічильник років життя. Він не може передбачити, скільки проживе конкретна людина, а зміни його показників ще потрібно зіставляти з реальними результатами здоров’я.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/309/tsn-2caa9e2b3b3790ab31ffc1dec16b4315/thumbs/1200x630/8d/91/0ec0fb015030fe773a26f545b996918d.jpeg" type="image/jpeg" />
       <pubDate>Mon, 21 Dec 2026 14:55:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠ Група КАБів залітає до Запоріжжя курсом на Острів Хортиця\центр!</title>
-      <link>https://t.me/StrategicaviationT/53641</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/53641</guid>
-      <pubDate>Mon, 21 Dec 2026 14:53:58 +0000</pubDate>
     </item>
   </channel>
 </rss>
