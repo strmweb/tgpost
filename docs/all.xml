@@ -4,7 +4,13 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Wed, 23 Dec 2026 21:16:11 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 21:21:35 +0000</lastBuildDate>
+    <item>
+      <title>Дорозвідка</title>
+      <link>https://t.me/kudy_letyt/139083</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139083</guid>
+      <pubDate>Wed, 23 Dec 2026 21:16:59 +0000</pubDate>
+    </item>
     <item>
       <title>Запорізька область:</title>
       <link>https://t.me/kudy_letyt/139082</link>
@@ -3786,12 +3792,6 @@
 &lt;p&gt;Можливі&lt;/p&gt;
 &lt;p&gt;пуски ракет типу «Іскандер-М»/КН-23/С-300.&lt;/p&gt;</description>
       <pubDate>Wed, 23 Dec 2026 11:22:47 +0000</pubDate>
-    </item>
-    <item>
-      <title>🧨 Загроза застосування балістичного озброєння з Брянська, рф</title>
-      <link>https://t.me/kudy_letyt/139039</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139039</guid>
-      <pubDate>Wed, 23 Dec 2026 11:22:10 +0000</pubDate>
     </item>
   </channel>
 </rss>
