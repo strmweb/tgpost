@@ -4,7 +4,13 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Wed, 23 Dec 2026 20:31:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:46:16 +0000</lastBuildDate>
+    <item>
+      <title>Дорозвідка по БпЛА</title>
+      <link>https://t.me/kudy_letyt/139081</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139081</guid>
+      <pubDate>Wed, 23 Dec 2026 20:39:55 +0000</pubDate>
+    </item>
     <item>
       <title>У Молдові знайшли уламки безпілотника</title>
       <link>https://www.pravda.com.ua/news/2026/12/23/8069206/</link>
@@ -3743,14 +3749,6 @@
 &lt;p&gt;Полтавщина:&lt;/p&gt;
 &lt;p&gt;КР курсом на Чорнухи&lt;/p&gt;</description>
       <pubDate>Wed, 23 Dec 2026 11:16:29 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠️ Приблизна ситуація по групам крилатих ракет Х-69 в ППУ</title>
-      <link>https://t.me/StrategicaviationT/54194</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/54194</guid>
-      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/tCcgeX4gJ0Rxx0q-eWlyYDmPZ37G-8Q_gRoL7uQIUp1WnCOP7HxqqnMzt98wypbE8monHhee1Jr4KikDUbuWuiVDGMdJIvQbzj5bQapaL82W8H6c6I7NVz3irduR6_GC6wCrC_T0WtHVdt5iabQnryKEZ4q3FbcUYthlQqZZEPPQFq9S_zRzQquH3QTLLohEXYtaIpRf6-b6DgklkCMTs62rxa1kLuzqF0OZls2WzmgchtdJYcJUR3SGYdvSpbE5X81My_Q15RxyGhzJBBgqzHLLgLpq_oozZBu6ZbM-8o1QlLZU67MEABLa0QmkVyXE9y83OIPy-PHpTsoipK8d0g.jpg" alt="" /&gt;&lt;/p&gt;</description>
-      <enclosure url="https://cdn4.telesco.pe/file/tCcgeX4gJ0Rxx0q-eWlyYDmPZ37G-8Q_gRoL7uQIUp1WnCOP7HxqqnMzt98wypbE8monHhee1Jr4KikDUbuWuiVDGMdJIvQbzj5bQapaL82W8H6c6I7NVz3irduR6_GC6wCrC_T0WtHVdt5iabQnryKEZ4q3FbcUYthlQqZZEPPQFq9S_zRzQquH3QTLLohEXYtaIpRf6-b6DgklkCMTs62rxa1kLuzqF0OZls2WzmgchtdJYcJUR3SGYdvSpbE5X81My_Q15RxyGhzJBBgqzHLLgLpq_oozZBu6ZbM-8o1QlLZU67MEABLa0QmkVyXE9y83OIPy-PHpTsoipK8d0g.jpg" type="image/jpeg" />
-      <pubDate>Wed, 23 Dec 2026 11:15:15 +0000</pubDate>
     </item>
   </channel>
 </rss>
