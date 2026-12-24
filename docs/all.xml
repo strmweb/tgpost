@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 24 Dec 2026 23:16:17 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:31:30 +0000</lastBuildDate>
+    <item>
+      <title>Що буде в разі порушення різдвяного перемир’я в Україні: Трамп відповів</title>
+      <link>https://tsn.ua/politika/shcho-bude-v-razi-porushennia-rizdvianoho-peremyria-v-ukrayini-tramp-vidpoviv-3252443.html</link>
+      <guid isPermaLink="true">https://tsn.ua/politika/shcho-bude-v-razi-porushennia-rizdvianoho-peremyria-v-ukrayini-tramp-vidpoviv-3252443.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/459/tsn-51cb131e/thumbs/1200x630/ba/fd/bea449485a219fa119c367e5caa3fdba.jpg" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Президент США Дональд Трамп не уточнив, якими можуть бути наслідки порушення режиму припинення вогню в Україні.&lt;/p&gt;
+&lt;p&gt;Президент США Дональд Трамп прокоментував можливість порушення різдвяного перемир’я між Україною та Росією.&lt;/p&gt;
+&lt;p&gt;Відео із заявою американського лідера оприлюднив Clash Report.&lt;/p&gt;
+&lt;p&gt;Журналісти запитали очільника Білого дому, якими будуть наслідки, якщо режим припинення вогню в Україні буде порушено.&lt;/p&gt;
+&lt;p&gt;&amp;quot;Сподіваюся, його не порушать&amp;quot;, — відповів Трамп.&lt;/p&gt;
+&lt;p&gt;Водночас американський президент не уточнив, яких заходів можуть вжити Сполучені Штати в разі недотримання домовленостей.&lt;/p&gt;
+&lt;p&gt;Нагадаємо, раніше Дональд Трамп заявив про початок різдвяного перемир’я між Україною та Росією, яке, за його словами, триватиме до 26 грудня.&lt;/p&gt;
+&lt;p&gt;Нагадаємо, попри оголошений режим тиші, війська РФ продовжують порушувати домовленості. Від початку доби росіяни не били ракетами, керованими авіабомбами та дронами, проте обстрілюють лінію фронту й прифронтові громади. Є жертви.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/459/tsn-51cb131e/thumbs/1200x630/ba/fd/bea449485a219fa119c367e5caa3fdba.jpg" type="image/jpeg" />
+      <pubDate>Thu, 24 Dec 2026 23:26:00 +0000</pubDate>
+    </item>
     <item>
       <title>Маск заявив, що Україна свідомо порушила правила використання Starlink</title>
       <link>https://www.pravda.com.ua/news/2026/12/25/8069364/</link>
@@ -4576,16 +4592,6 @@
 &lt;p&gt;Крім того, законопроєкт передбачає розширення права на відстрочку для двох категорій громадян:&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/576/tsn-7d69491ed57b2e0aebe0922b41d97a86/thumbs/1200x630/dc/7e/308b66bd851dbce7c4a658ec9f0b7edc.jpeg" type="image/jpeg" />
       <pubDate>Thu, 24 Dec 2026 05:42:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Генштаб: РФ за добу втратила ще 1 448 військових та 17 артсистем</title>
-      <link>https://www.pravda.com.ua/news/2026/12/24/8069223/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/24/8069223/</guid>
-      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/8/e/983475/8eb42d2011c387b5a1b41fe9aa2027cf.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798089705" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;За минулу добу Сили оборони України знешкодили 1 448 російських загарбників, загальні втрати особового складу ворога у війні близько 1 703 459.&lt;/p&gt;
-&lt;p&gt;Деталі : Загальні бойові втрати противника від початку повномасштабного вторгнення станом на 24 грудня 2026 року&lt;/p&gt;</description>
-      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/8/e/983475/8eb42d2011c387b5a1b41fe9aa2027cf.jpeg?w=1200&amp;q=85&amp;stamp=1798089705" type="image/jpeg" />
-      <pubDate>Thu, 24 Dec 2026 05:31:21 +0000</pubDate>
     </item>
   </channel>
 </rss>
