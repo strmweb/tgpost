@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 24 Dec 2026 00:46:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:01:39 +0000</lastBuildDate>
+    <item>
+      <title>Російські війська просунулися на Запоріжжі: DeepState оновив мапу (відео)</title>
+      <link>https://tsn.ua/ukrayina/rosiyski-viyska-prosunulysia-na-zaporizzi-deepstate-onovyv-mapu-video-3251595.html</link>
+      <guid isPermaLink="true">https://tsn.ua/ukrayina/rosiyski-viyska-prosunulysia-na-zaporizzi-deepstate-onovyv-mapu-video-3251595.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/433/tsn-0b4bc102/thumbs/1200x630/5f/5c/01aca5953ac444ab1a626a8a55e65c5f.jpg" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Російські окупаційні війська просунулися поблизу Білогір’я Запорізької області.&lt;/p&gt;
+&lt;p&gt;Російські військові / © Associated Press&lt;/p&gt;
+&lt;p&gt;На Запоріжжі зафіксовано нове просування російських окупаційних військ.&lt;/p&gt;
+&lt;p&gt;Про це повідомили аналітики проєкту DeepState , оновивши мапу бойових дій.&lt;/p&gt;
+&lt;p&gt;За їхніми даними, російські війська просунулися поблизу населеного пункту Білогір’я.&lt;/p&gt;
+&lt;p&gt;Інших подробиць щодо змін на цій ділянці фронту аналітики наразі не навели.&lt;/p&gt;
+&lt;p&gt;Нагадаємо, що раніше Росія кинула десятки танків на прорив до Запоріжжя: чим завершився масштабний штурм .&lt;/p&gt;
+&lt;p&gt;Російські війська кинули на Запорізький напрямок колони танків, бронемашин і навіть мотоцикли. Сили оборони зустріли окупантів вогнем — масштаб штурму та його наслідки виявилися показовими.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/433/tsn-0b4bc102/thumbs/1200x630/5f/5c/01aca5953ac444ab1a626a8a55e65c5f.jpg" type="image/jpeg" />
+      <pubDate>Thu, 24 Dec 2026 01:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Росіяни майже добу атакували Київ: 10 загиблих, понад 40 постраждалих</title>
       <link>https://www.pravda.com.ua/news/2026/12/24/8069214/</link>
@@ -3950,12 +3966,6 @@
       <link>https://t.me/StrategicaviationT/54210</link>
       <guid isPermaLink="true">https://t.me/StrategicaviationT/54210</guid>
       <pubDate>Wed, 23 Dec 2026 11:32:56 +0000</pubDate>
-    </item>
-    <item>
-      <title>⚠️ Осещина</title>
-      <link>https://t.me/StrategicaviationT/54209</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/54209</guid>
-      <pubDate>Wed, 23 Dec 2026 11:32:40 +0000</pubDate>
     </item>
   </channel>
 </rss>
