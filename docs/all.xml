@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 24 Dec 2026 06:16:09 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:31:24 +0000</lastBuildDate>
+    <item>
+      <title>Як працюватимуть банки в Україні на свята: що буде з переказами та платежами</title>
+      <link>https://tsn.ua/groshi/iak-pratsiuvatymut-banky-v-ukrayini-na-sviata-shcho-bude-z-perekazamy-ta-platezamy-3249335.html</link>
+      <guid isPermaLink="true">https://tsn.ua/groshi/iak-pratsiuvatymut-banky-v-ukrayini-na-sviata-shcho-bude-z-perekazamy-ta-platezamy-3249335.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/786/tsn-7a7afafe7a64cd96a891771cf6bf5b51/thumbs/1200x630/c2/5f/195eea4e320534b5e8712ce312b55fc2.png" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Банки зобов’язані заздалегідь підкріпити каси та банкомати готівкою різних номіналів, щоб клієнти не мали проблем з її отриманням.&lt;/p&gt;
+&lt;p&gt;Банкомати працюватимуть з вичайному режимі / © Фото з відкритих джерел&lt;/p&gt;
+&lt;p&gt;Національний банк України визначив порядок роботи системи електронних платежів (СЕП) та банківської системи наприкінці 2026 року та на початку 2027 року.&lt;/p&gt;
+&lt;p&gt;Про це йдеться у повідомленні регулятора.&lt;/p&gt;
+&lt;p&gt;«У цей період, як і впродовж всього 2026 року, СЕП працюватиме в цілодобовому режимі 24/7 із датою поточного календарного дня згідно з Технологічним регламентом роботи системи», — зазначили у відомстві.&lt;/p&gt;
+&lt;p&gt;Банківська система та валютний ринок, депозитарій НБУ та сам Нацбанк під час здійснення депозитарної діяльності депозитарної установи, НПС Простір та інші системи Нацбанку також працюватимуть у звичайному режимі.&lt;/p&gt;
+&lt;p&gt;Водночас для Державної казначейської служби встановили особливий порядок проведення платежів у зв’язку із завершенням звітного року.&lt;/p&gt;
+&lt;p&gt;30 грудня валютні платежі Казначейства через НБУ та «Укрексімбанк» проводитимуть до 13:00. Розрахунки між Казначейством і НБУ за погашенням та обслуговуванням державного боргу в гривні триватимуть до 16:00.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/786/tsn-7a7afafe7a64cd96a891771cf6bf5b51/thumbs/1200x630/c2/5f/195eea4e320534b5e8712ce312b55fc2.png" type="image/jpeg" />
+      <pubDate>Thu, 24 Dec 2026 06:23:00 +0000</pubDate>
+    </item>
     <item>
       <title>Якому знаку зодіаку пощастить 23 грудня</title>
       <link>https://tsn.ua/lady/astrologiya/iakomu-znaku-zodiaku-poshchastyt-23-hrudnia-3249251.html</link>
@@ -4232,17 +4248,6 @@
 &lt;p&gt;Додайте яйце, ванільний екстракт і зелений барвник.&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/155/tsn-51cb131e/thumbs/1200x630/15/00/6046ebbf922f8968b83caf7769ea0015.jpeg" type="image/jpeg" />
       <pubDate>Wed, 23 Dec 2026 12:07:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Чернігівщина:</title>
-      <link>https://t.me/kudy_letyt/139065</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139065</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Славутич&lt;/p&gt;
-&lt;p&gt;Запорізька область:&lt;/p&gt;
-&lt;p&gt;5х Реактивних БпЛА курсом на Запоріжжя&lt;/p&gt;
-&lt;p&gt;Одещина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Ізмаїл&lt;/p&gt;</description>
-      <pubDate>Wed, 23 Dec 2026 12:05:54 +0000</pubDate>
     </item>
   </channel>
 </rss>
