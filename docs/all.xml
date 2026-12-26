@@ -4,7 +4,20 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Sat, 26 Dec 2026 08:31:35 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 08:46:12 +0000</lastBuildDate>
+    <item>
+      <title>Російський військовий літак міг порушити повітряний простір Фінляндії 25 грудня – Міноборони</title>
+      <link>https://www.pravda.com.ua/news/2026/12/25/8069468/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/25/8069468/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/4/b/984606/4b2de61ac5043f303e72595bd9426025.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798235732" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Міністерство оборони Фінляндії повідомило про те, що російський військовий літак міг порушити повітряний простір країни увечері 25 грудня.&lt;/p&gt;
+&lt;p&gt;Джерело : відомство та міністр оборони Антті Гякканен в Х&lt;/p&gt;
+&lt;p&gt;Дослівно фінське міноборони : &amp;quot;Літак Збройних сил Росії, ймовірно, порушив повітряний простір Фінляндії у Фінській затоці, поблизу міста Порвоо, у п&amp;#x27;ятницю ввечері, 25.12.2026&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Деталі: Міністр оборони Антті Гякканен заявив, що вони &amp;quot;серйозно ставляться до підозри у порушенні повітряного простору&amp;quot; і що розслідування цієї справи &amp;quot;розпочали негайно&amp;quot;.&lt;/p&gt;
+&lt;p&gt;&amp;quot;Прикордонна служба відповідає за розслідування підозри у порушенні повітряного простору, а також за можливі подальші повідомлення щодо цього випадку&amp;quot;, – підсумував Гякканен.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/4/b/984606/4b2de61ac5043f303e72595bd9426025.jpeg?w=1200&amp;q=85&amp;stamp=1798235732" type="image/jpeg" />
+      <pubDate>Sat, 26 Dec 2026 08:46:02 +0000</pubDate>
+    </item>
     <item>
       <title>РФ зрання запустила по Україні БпЛА: летить на великий обласний центр, у ще одному – "приліт" по багатоповерхівці, що відомо</title>
       <link>https://tsn.ua/ukrayina/rf-zrannia-zapustyla-po-ukrayini-bpla-letyt-na-velykyy-oblasnyy-tsentr-u-shche-odnomu-prylit-po-bahatopoverkhivtsi-shcho-vidomo-3252471.html</link>
@@ -3372,12 +3385,6 @@
       <link>https://t.me/kudy_letyt/139119</link>
       <guid isPermaLink="true">https://t.me/kudy_letyt/139119</guid>
       <pubDate>Fri, 25 Dec 2026 22:17:32 +0000</pubDate>
-    </item>
-    <item>
-      <title>Жуляни</title>
-      <link>https://t.me/StrategicaviationT/54306</link>
-      <guid isPermaLink="true">https://t.me/StrategicaviationT/54306</guid>
-      <pubDate>Fri, 25 Dec 2026 22:17:20 +0000</pubDate>
     </item>
   </channel>
 </rss>
