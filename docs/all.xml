@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Sun, 27 Dec 2026 07:31:36 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 07:46:12 +0000</lastBuildDate>
+    <item>
+      <title>Росіяни двома хвилями дронів атакували Кривий Ріг: у місті масштабний блекаут</title>
+      <link>https://www.pravda.com.ua/news/2026/12/27/8069582/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/27/8069582/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/0/985180/608e667e0129a3a2b6bd610080670ad4.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798356582" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;У ніч на 27 грудня росіяни двома хвилями реактивних безпілотників атакували об&amp;#x27;єкт енергетичної інфраструктури Кривого Рогу, внаслідок чого значна частина міста залишилася без світла.&lt;/p&gt;
+&lt;p&gt;Джерело : глава Рад и оборони Кривого Рогу Олександр Вілкул&lt;/p&gt;
+&lt;p&gt;Деталі : Внаслідок атаки виникли пожежі. Низку котелень та насосних станцій перевели на роботу від генераторів. На верхніх поверхах частини будинків можливе зниження тиску води.&lt;/p&gt;
+&lt;p&gt;Роботу тролейбусів та швидкісного трамвая вдалося забезпечити. Водночас тимчасово припинено рух трамваїв на маршрутах №1 та №2 до розворотного кільця.&lt;/p&gt;
+&lt;p&gt;Пряма мова Вілкула : &amp;quot;Триває ліквідація наслідків, задіяно всі необхідні служби, але ситуація складна&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Деталі : Також росіяни пошкодили 7 приватних будинків, автомобілі та кілька автобусів. Обійшлося без постраждалих.&lt;/p&gt;
+&lt;p&gt;Усі лікарні та соціальні установи міста працюють.&lt;/p&gt;
+&lt;p&gt;Нагадаємо : У ніч на 27 грудня росіяни атакували Україну 229 безпілотниками , 192 з яких вдалося знешкодити. Зафіксовано влучання на 24 локаціях.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/6/0/985180/608e667e0129a3a2b6bd610080670ad4.jpeg?w=1200&amp;q=85&amp;stamp=1798356582" type="image/jpeg" />
+      <pubDate>Sun, 27 Dec 2026 07:46:02 +0000</pubDate>
+    </item>
     <item>
       <title>Дніпро залишилося без світла через атаку РФ, електротранспорт не працює</title>
       <link>https://www.pravda.com.ua/news/2026/12/26/8069548/</link>
@@ -3284,12 +3300,6 @@
 &lt;p&gt;Дніпропетровщина:&lt;/p&gt;
 &lt;p&gt;2х Реактивні БпЛА курсом на Лихівку&lt;/p&gt;</description>
       <pubDate>Sat, 26 Dec 2026 18:29:25 +0000</pubDate>
-    </item>
-    <item>
-      <title>🛵 Реактивний БпЛА курсом на Łaszczów (Польща)</title>
-      <link>https://t.me/kudy_letyt/139299</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139299</guid>
-      <pubDate>Sat, 26 Dec 2026 18:27:18 +0000</pubDate>
     </item>
   </channel>
 </rss>
