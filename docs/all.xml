@@ -4,7 +4,27 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Sun, 27 Dec 2026 23:57:45 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:01:57 +0000</lastBuildDate>
+    <item>
+      <title>Чернігівщина:</title>
+      <link>https://t.me/kudy_letyt/139649</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139649</guid>
+      <description>&lt;p&gt;2х Реактивні БпЛА курсом на Нову Басань&lt;/p&gt;
+&lt;p&gt;Житомирщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Малин&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Нові Білокоровичі&lt;/p&gt;
+&lt;p&gt;Дніпропетровщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Божедарівку&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Запоріжжя&lt;/p&gt;
+&lt;p&gt;Миколаївщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Очаків&lt;/p&gt;
+&lt;p&gt;Кіровоградщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Благовіщенське&lt;/p&gt;
+&lt;p&gt;Одещина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Сергіївку&lt;/p&gt;</description>
+      <pubDate>Sun, 27 Dec 2026 23:58:03 +0000</pubDate>
+    </item>
     <item>
       <title>Трамп заявив, що не підпише закон про обмеження експорту чипів, щоб не завдати "шкоди відносинам із Китаєм"</title>
       <link>https://www.pravda.com.ua/news/2026/12/28/8069665/</link>
@@ -3418,16 +3438,6 @@
 &lt;p&gt;Рівненщина:&lt;/p&gt;
 &lt;p&gt;Реактивний БпЛА курсом на Дубровицю&lt;/p&gt;</description>
       <pubDate>Sun, 27 Dec 2026 15:24:35 +0000</pubDate>
-    </item>
-    <item>
-      <title>Волинь:</title>
-      <link>https://t.me/kudy_letyt/139505</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139505</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Горохів&lt;/p&gt;
-&lt;p&gt;Рівненщина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Радивилів з Львівщини&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Дубровицю&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 15:23:27 +0000</pubDate>
     </item>
   </channel>
 </rss>
