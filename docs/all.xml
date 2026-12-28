@@ -4,7 +4,7 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Mon, 28 Dec 2026 01:46:20 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:01:55 +0000</lastBuildDate>
     <item>
       <title>WSJ: Значна частина вибухів та пожеж у Європі мають спільну особливість, нетипову для аварій</title>
       <link>https://www.pravda.com.ua/news/2026/12/27/8069629/</link>
@@ -20,6 +20,22 @@
 &lt;p&gt;Серед цих інцидентів особливо виділяється вибух на оборонному заводі в Сербії, який стався 12 грудня близько 3-ї години ранку. Внаслідок цього загинуло щонайменше 20 осіб, а величезний об&amp;#x27;єкт поблизу Белграда був зрівняний із землею. Сербська влада розслідує цю катастрофу і поки що не винесла висновків щодо можливих причин.&lt;/p&gt;</description>
       <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/f/b/985351/fb7331c198126859a26a5f04fa048deb.jpeg?w=1200&amp;q=85&amp;stamp=1798386630" type="image/jpeg" />
       <pubDate>Mon, 28 Dec 2026 01:46:03 +0000</pubDate>
+    </item>
+    <item>
+      <title>У Кремлі зробили заяву про новорічне перемир’я: що сказав Пєсков</title>
+      <link>https://tsn.ua/politika/u-kremli-zrobyly-zaiavu-pro-novorichne-peremyria-shcho-skazav-pyeskov-3254151.html</link>
+      <guid isPermaLink="true">https://tsn.ua/politika/u-kremli-zrobyly-zaiavu-pro-novorichne-peremyria-shcho-skazav-pyeskov-3254151.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/934/tsn-0b4bc102/thumbs/1200x630/91/08/4f567edfeb4025dedbe0f30479400891.jpg" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;У Москві оцінили результати різдвяного припинення вогню та повідомили про подальші плани.&lt;/p&gt;
+&lt;p&gt;Росія готується до новорічного перемир’я у війні проти України.&lt;/p&gt;
+&lt;p&gt;Про це заявив речник Кремля Дмитро Пєсков у коментарі російському пропагандистському агентству ТАСС .&lt;/p&gt;
+&lt;p&gt;Представник Кремля також прокоментував результати припинення вогню з нагоди католицького Різдва. За його твердженням, перемир’я відбулося, попри численні порушення.&lt;/p&gt;
+&lt;p&gt;«Перемир’я на католицьке Різдво можна вважати таким, що відбулося, всупереч безлічі порушень», — сказав Пєсков.&lt;/p&gt;
+&lt;p&gt;Він також заявив, що «Росія готується до новорічного перемир’я».&lt;/p&gt;
+&lt;p&gt;Водночас представник Кремля не уточнив, коли саме може розпочатися нове припинення вогню та скільки воно триватиме.&lt;/p&gt;
+&lt;p&gt;Нагадаємо, різдвяне перемир&amp;#x27;я між Україною та Росією було частиною домовленостей про тимчасове припинення вогню на святковий період. Воно тривало 48 годин — від 23:01 23 грудня до 23:01 25 грудня.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/934/tsn-0b4bc102/thumbs/1200x630/91/08/4f567edfeb4025dedbe0f30479400891.jpg" type="image/jpeg" />
+      <pubDate>Mon, 28 Dec 2026 01:45:00 +0000</pubDate>
     </item>
     <item>
       <title>Ростов. Те самые последствия работы ПВО, о которых писал губернатор.</title>
@@ -3385,14 +3401,6 @@
       <description>&lt;p&gt;⚠️&lt;/p&gt;
 &lt;p&gt;Другий підлітає до міста&lt;/p&gt;</description>
       <pubDate>Sun, 27 Dec 2026 16:03:39 +0000</pubDate>
-    </item>
-    <item>
-      <title>Львівщина:</title>
-      <link>https://t.me/kudy_letyt/139521</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139521</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Белз&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Камʼянка-Бузька&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 16:03:16 +0000</pubDate>
     </item>
   </channel>
 </rss>
