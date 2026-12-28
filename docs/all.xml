@@ -4,7 +4,20 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Mon, 28 Dec 2026 05:46:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 05:57:59 +0000</lastBuildDate>
+    <item>
+      <title>фото У Києві через нічну атаку РФ вирували пожежі: є влучання в будівлю та проїзджу частину, без жертв</title>
+      <link>https://www.pravda.com.ua/news/2026/12/28/8069682/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/28/8069682/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/9/b/985619/9beaf523c4b7c15b3414ad0d4cb8f055.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798436242" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;У ніч на 28 російські загарбники атакували Київ безпілотниками, є влучання у нежитлову будівлю та проїжджу частину, рятувальники ліквідували займання.&lt;/p&gt;
+&lt;p&gt;Деталі : Повідомляється, що у Дніпровському районі внаслідок влучання ворожого БпЛА частково зруйновано нежитлову будівлю, де виникла пожежа.&lt;/p&gt;
+&lt;p&gt;За іншою адресою загоряння сталося на верхніх поверхах незаселеної багатоповерхівки.&lt;/p&gt;
+&lt;p&gt;Крім того, у Дарницькому районі пожежа виникла на проїжджій частині.&lt;/p&gt;
+&lt;p&gt;Рятувальники повідомили, що усі займання, спричинені ворожою атакою, рятувальники ліквідували. &amp;quot;На щастя, загиблих і постраждалих немає&amp;quot;, - говориться у повідомленні.&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/9/b/985619/9beaf523c4b7c15b3414ad0d4cb8f055.jpeg?w=1200&amp;q=85&amp;stamp=1798436242" type="image/jpeg" />
+      <pubDate>Mon, 28 Dec 2026 05:57:46 +0000</pubDate>
+    </item>
     <item>
       <title>Польська прокуратура вважає, що біля Грубешова впала "Герань-5"</title>
       <link>https://www.pravda.com.ua/news/2026/12/27/8069634/</link>
@@ -3486,13 +3499,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/139541</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Дубровицю з Житомирщини&lt;/p&gt;</description>
       <pubDate>Sun, 27 Dec 2026 16:38:49 +0000</pubDate>
-    </item>
-    <item>
-      <title>Одещина:</title>
-      <link>https://t.me/kudy_letyt/139540</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139540</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Одесу&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 16:36:18 +0000</pubDate>
     </item>
   </channel>
 </rss>
