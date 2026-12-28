@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Mon, 28 Dec 2026 03:01:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 03:16:13 +0000</lastBuildDate>
+    <item>
+      <title>США хочуть домовитися з Іраном напряму: Axios дізналося подробиці</title>
+      <link>https://tsn.ua/svit/ssha-khochut-domovytysia-z-iranom-napriamu-axios-diznalosia-podrobytsi-3254159.html</link>
+      <guid isPermaLink="true">https://tsn.ua/svit/ssha-khochut-domovytysia-z-iranom-napriamu-axios-diznalosia-podrobytsi-3254159.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/024/tsn-1284f5ef/thumbs/1200x630/f2/78/386714675e21aeb3aa2ee05a180678f2.jpg" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Вашингтон намагається вийти з дипломатичного глухого кута та запобігти відновленню війни з Тегераном.&lt;/p&gt;
+&lt;p&gt;Віцепрезидент США Джей Ді Венс і міністр фінансів Скотт Бессент запропонували Ірану провести прямі переговори без участі посередників.&lt;/p&gt;
+&lt;p&gt;Про це повідомляє Axios із посиланням на отриманий текст послання та обізнане джерело.&lt;/p&gt;
+&lt;p&gt;За інформацією видання, американські посадовці діяли за дорученням президента Дональда Трампа. Вашингтон запропонував Тегерану відновити безпосередній діалог, щоб уникнути подальшої ескалації.&lt;/p&gt;
+&lt;p&gt;Іранське агентство Fars повідомило, що Тегеран проігнорував американську пропозицію.&lt;/p&gt;
+&lt;p&gt;Раніше Axios повідомляло, що однією з перешкод для відновлення переговорів залишаються розбіжності щодо послідовності дипломатичних кроків. Іран вимагає послаблення економічних обмежень, тоді як Вашингтон наполягає на відновленні переговорів щодо ядерної програми.&lt;/p&gt;
+&lt;p&gt;Минулого тижня Трамп заявив, що не поспішає ухвалювати рішення щодо відновлення масштабних військових дій проти Ірану.&lt;/p&gt;
+&lt;p&gt;Раніше повідомлялося, що президент США Дональд Трамп припустив, що іранські військові могли скористатися супутниковою системою Starlink для проведення атак на американські сили на початку війни на Близькому Сході .&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/024/tsn-1284f5ef/thumbs/1200x630/f2/78/386714675e21aeb3aa2ee05a180678f2.jpg" type="image/jpeg" />
+      <pubDate>Mon, 28 Dec 2026 03:03:00 +0000</pubDate>
+    </item>
     <item>
       <title>Астрологічний прогноз на 28 грудня</title>
       <link>https://tsn.ua/lady/astrologiya/astrolohichnyy-prohnoz-na-28-hrudnia-3250339.html</link>
@@ -3432,13 +3448,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/139527</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Івано-Франкове&lt;/p&gt;</description>
       <pubDate>Sun, 27 Dec 2026 16:11:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>Львівщина:</title>
-      <link>https://t.me/kudy_letyt/139526</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139526</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Новояворівськ&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 16:10:45 +0000</pubDate>
     </item>
   </channel>
 </rss>
