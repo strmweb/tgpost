@@ -4,7 +4,62 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Mon, 28 Dec 2026 00:01:57 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:16:17 +0000</lastBuildDate>
+    <item>
+      <title>Київщина:</title>
+      <link>https://t.me/kudy_letyt/139655</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139655</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Вишгород&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:14:01 +0000</pubDate>
+    </item>
+    <item>
+      <title>Житомирщина:</title>
+      <link>https://t.me/kudy_letyt/139654</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139654</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Хорошів&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:13:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>Житомирщина:</title>
+      <link>https://t.me/kudy_letyt/139653</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139653</guid>
+      <description>&lt;p&gt;Дорозвідка по БпЛА&lt;/p&gt;
+&lt;p&gt;Київщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Київ&lt;/p&gt;
+&lt;p&gt;Вінниччина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Теплик&lt;/p&gt;
+&lt;p&gt;Дніпропетровщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Самар&lt;/p&gt;
+&lt;p&gt;БпЛА курсом на Троїцьке&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;Дорозвідка по БпЛА&lt;/p&gt;
+&lt;p&gt;Харківщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Зміїв&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:12:28 +0000</pubDate>
+    </item>
+    <item>
+      <title>Дніпропетровщина:</title>
+      <link>https://t.me/kudy_letyt/139652</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139652</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Дніпро&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:08:11 +0000</pubDate>
+    </item>
+    <item>
+      <title>Київщина:</title>
+      <link>https://t.me/kudy_letyt/139651</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139651</guid>
+      <description>&lt;p&gt;2х Реактивні БпЛА курсом на Київ повз Бровари&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:06:15 +0000</pubDate>
+    </item>
+    <item>
+      <title>Житомирщина:</title>
+      <link>https://t.me/kudy_letyt/139650</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/139650</guid>
+      <description>&lt;p&gt;2х Реактивні БпЛА курсом на Коростень&lt;/p&gt;
+&lt;p&gt;Київщина:&lt;/p&gt;
+&lt;p&gt;2х Реактивні БпЛА курсом на Бровари&lt;/p&gt;</description>
+      <pubDate>Mon, 28 Dec 2026 00:04:03 +0000</pubDate>
+    </item>
     <item>
       <title>Чернігівщина:</title>
       <link>https://t.me/kudy_letyt/139649</link>
@@ -3366,78 +3421,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/139509</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Шептицький&lt;/p&gt;</description>
       <pubDate>Sun, 27 Dec 2026 15:32:30 +0000</pubDate>
-    </item>
-    <item>
-      <title>Не SpaceX і не Пентагон: чому на фронті погіршився супутниковий зв’язок — "Флеш"</title>
-      <link>https://tsn.ua/ukrayina/ne-spacex-i-ne-pentahon-chomu-na-fronti-pohirshyvsia-suputnykovyy-zviazok-flesh-3253971.html</link>
-      <guid isPermaLink="true">https://tsn.ua/ukrayina/ne-spacex-i-ne-pentahon-chomu-na-fronti-pohirshyvsia-suputnykovyy-zviazok-flesh-3253971.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/499/tsn-68a41e04dcd5a9f31ad7b42986ffb0f3/thumbs/1200x630/ff/82/114dd9721be25bb924e289b0de4f82ff.jpeg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Проблеми з роботою супутникових терміналів на фронті мають реальне підґрунтя. Українські фахівці пов’язують їх із розвитком російських засобів РЕБ.&lt;/p&gt;
-&lt;p&gt;Робота американської супутникової системи зв’язку Starshield на фронті справді погіршилася, однак причиною цього не стали додаткові обмеження з боку SpaceX, Пентагону чи уряду США. Проблеми пов’язані з появою нових російських засобів радіоелектронної боротьби (РЕБ), які впливають на роботу супутникових терміналів.&lt;/p&gt;
-&lt;p&gt;Про це повідомив радник президента України з питань розвитку технологічних напрямів оборони Сергій Бескрестнов із позивним «Флеш».&lt;/p&gt;
-&lt;p&gt;За словами Бескрестнова, інформація про запровадження додаткових обмежень для американської супутникової системи з боку Пентагону, уряду США або компанії SpaceX не підтвердилася.&lt;/p&gt;
-&lt;p&gt;Водночас українські фахівці справді фіксують погіршення роботи терміналів через нові російські засоби радіоелектронної боротьби.&lt;/p&gt;
-&lt;p&gt;«Інформація про додаткові обмеження щодо „Старшилд“ з боку Пентагону, уряду США або SpaceX не підтвердилася. Однак, на жаль, ми фіксуємо появу додаткових засобів РЕБ, які впливають на роботу терміналів супутникового зв’язку», — написав радник президента у своєму Telegram-каналі.&lt;/p&gt;
-&lt;p&gt;Він також зазначив, що уважно вивчає російський досвід застосування таких засобів, оскільки Україна в майбутньому може використовувати аналогічні підходи проти російських супутникових систем.&lt;/p&gt;
-&lt;p&gt;«Я уважно вивчаю дії та досвід росіян у цьому напрямку, тому що тактику використання РЕБ проти „Старлінк“ ми колись будемо повторювати проти майбутньої мережі „Рассвет“, — додав Бескрестнов.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/499/tsn-68a41e04dcd5a9f31ad7b42986ffb0f3/thumbs/1200x630/ff/82/114dd9721be25bb924e289b0de4f82ff.jpeg" type="image/jpeg" />
-      <pubDate>Sun, 27 Dec 2026 15:32:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Відео У РФ дрони масово атакували Новоросійськ і військові аеродроми</title>
-      <link>https://www.pravda.com.ua/news/2026/12/27/8069576/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/27/8069576/</guid>
-      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/4/985162/34a913ce515e4d6751edb3ecb1003c9d.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798353284" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Вночі 27 грудня у Росії безпілотники атакували військові аеродроми &amp;quot;Ханська&amp;quot; в Республіці Адигея та &amp;quot;Кримськ&amp;quot; у Краснодарському краї, також під атакою опинилося місто Новоросійськ.&lt;/p&gt;
-&lt;p&gt;Джерело: українські моніторингові Telegram-канали Exilenova+ , Dnipro Osint , &amp;quot;Кримський вітер&amp;quot; , Supernova+ , російське медіа ASTRA , губернатор Краснодарського края РФ Веніамін Кондратьєв&lt;/p&gt;
-&lt;p&gt;Деталі: Моніторингові канали та відео від місцевих жителів підтверджують вибухи поблизу аеродрому &amp;quot;Ханська&amp;quot;.&lt;/p&gt;
-&lt;p&gt;Також під ранок відбулася масована атака на Новоросійськ у Краснодарському краї.&lt;/p&gt;
-&lt;p&gt;Зранку Кондратьєв підтвердив атаку безпілотників на регіон.&lt;/p&gt;</description>
-      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/4/985162/34a913ce515e4d6751edb3ecb1003c9d.jpeg?w=1200&amp;q=85&amp;stamp=1798353284" type="image/jpeg" />
-      <pubDate>Sun, 27 Dec 2026 15:31:20 +0000</pubDate>
-    </item>
-    <item>
-      <title>Рівненщина:</title>
-      <link>https://t.me/kudy_letyt/139508</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139508</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Дубровицю&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Володимирець&lt;/p&gt;
-&lt;p&gt;Львівщина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Сокаль з Волині&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 15:28:12 +0000</pubDate>
-    </item>
-    <item>
-      <title>Тернопільщина - дорозвідка по БпЛА</title>
-      <link>https://t.me/kudy_letyt/139507</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139507</guid>
-      <pubDate>Sun, 27 Dec 2026 15:27:30 +0000</pubDate>
-    </item>
-    <item>
-      <title>Платіжки за світло можуть бути меншими навіть взимку: шість способів заощадити</title>
-      <link>https://tsn.ua/groshi/platizky-za-svitlo-mozut-buty-menshymy-navit-vzymku-shist-sposobiv-zaoshchadyty-3253967.html</link>
-      <guid isPermaLink="true">https://tsn.ua/groshi/platizky-za-svitlo-mozut-buty-menshymy-navit-vzymku-shist-sposobiv-zaoshchadyty-3253967.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/725/tsn-7d69491ed57b2e0aebe0922b41d97a86/thumbs/1200x630/c1/ef/b970673f3c404012052f6cb1d9eeefc1.jpeg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Зменшити витрати на електроенергію можна не лише завдяки ощадливому використанню побутової техніки, а й за допомогою спеціального лічильника.&lt;/p&gt;
-&lt;p&gt;Попри те, що тариф на електроенергію для українців цієї зими залишається незмінним, суми у платіжках можуть суттєво зростати через збільшення споживання. Водночас навіть незначні зміни у повсякденних звичках допоможуть скоротити витрати та зменшити навантаження на енергосистему.&lt;/p&gt;
-&lt;p&gt;Як пояснюють у «Львівобленерго», деякі електроприлади продовжують споживати електроенергію, навіть коли ними не користуються. Зокрема, йдеться про телевізори, комп&amp;#x27;ютери, ігрові консолі та зарядні пристрої.&lt;/p&gt;
-&lt;p&gt;Енергетики радять дотримуватися таких правил:&lt;/p&gt;
-&lt;p&gt;Виймати зарядні пристрої з розеток. Не залишати їх підключеними, коли вони не використовуються.&lt;/p&gt;
-&lt;p&gt;Повністю вимикати побутову техніку. Не залишати телевізори та комп&amp;#x27;ютери в режимі очікування.&lt;/p&gt;
-&lt;p&gt;Замінити звичайні лампочки на LED. Вони споживають на 80–90% менше електроенергії порівняно з лампами розжарювання.&lt;/p&gt;
-&lt;p&gt;Обирати енергоефективну техніку. Під час купівлі холодильника, пральної машини чи кондиціонера варто звертати увагу на клас енергоефективності.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/725/tsn-7d69491ed57b2e0aebe0922b41d97a86/thumbs/1200x630/c1/ef/b970673f3c404012052f6cb1d9eeefc1.jpeg" type="image/jpeg" />
-      <pubDate>Sun, 27 Dec 2026 15:26:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Волинь:</title>
-      <link>https://t.me/kudy_letyt/139506</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/139506</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Локачі&lt;/p&gt;
-&lt;p&gt;Тернопільщина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Кременець&lt;/p&gt;
-&lt;p&gt;Рівненщина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Дубровицю&lt;/p&gt;</description>
-      <pubDate>Sun, 27 Dec 2026 15:24:35 +0000</pubDate>
     </item>
   </channel>
 </rss>
