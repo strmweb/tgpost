@@ -4,7 +4,18 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Wed, 30 Dec 2026 22:46:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 22:58:48 +0000</lastBuildDate>
+    <item>
+      <title>Енергетики стабілізували ситуацію зі світлом на Київщині: область повертається до графіків</title>
+      <link>https://www.pravda.com.ua/news/2026/12/31/8070168/</link>
+      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/31/8070168/</guid>
+      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/7/0/987470/708b130186c9ca36ad97bf64bd3d2647.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798671159" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Енергетики стабілізували ситуацію з електрикою у Київській області, регіон повертається до графіків відключень.&lt;/p&gt;
+&lt;p&gt;Дослівно : &amp;quot;Київська область: енергетикам вдалося стабілізувати ситуацію. Також повертаємось до графіків відключень&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Деталі : Повідомляється, що графіки можна подивитись на сайті та в чат-боті .&lt;/p&gt;</description>
+      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/7/0/987470/708b130186c9ca36ad97bf64bd3d2647.jpeg?w=1200&amp;q=85&amp;stamp=1798671159" type="image/jpeg" />
+      <pubDate>Wed, 30 Dec 2026 22:58:38 +0000</pubDate>
+    </item>
     <item>
       <title>Київ повертається до графіків відключення світла – ДТЕК</title>
       <link>https://www.pravda.com.ua/news/2026/12/31/8070167/</link>
@@ -4112,22 +4123,6 @@
       <link>https://t.me/StrategicaviationT/55152</link>
       <guid isPermaLink="true">https://t.me/StrategicaviationT/55152</guid>
       <pubDate>Wed, 30 Dec 2026 10:49:09 +0000</pubDate>
-    </item>
-    <item>
-      <title>Норвезький королівський палац розкрив плани про майбутнє кронпринцеси Інгрід Олександри</title>
-      <link>https://tsn.ua/lady/news/obschestvo/norvezkyy-korolivskyy-palats-rozkryv-plany-pro-maybutnye-kronpryntsesy-inhrid-oleksandry-3256175.html</link>
-      <guid isPermaLink="true">https://tsn.ua/lady/news/obschestvo/norvezkyy-korolivskyy-palats-rozkryv-plany-pro-maybutnye-kronpryntsesy-inhrid-oleksandry-3256175.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/518/tsn-2814a636/thumbs/1200x630/2b/30/f003da49616e1e16882b2e9b1926302b.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Королівський палац Норвегії повідомив про плани на майбутнє принцеси Інгрід Олександри.&lt;/p&gt;
-&lt;p&gt;Принцеса Інгрід Олександра / © Getty Images&lt;/p&gt;
-&lt;p&gt;Влітку 2026 року принцеса була змушена перевестися з Сіднея до Університету Осло на тлі операції з пересадки легень її матері, королеви Метте-Маріт.&lt;/p&gt;
-&lt;p&gt;22-річна представниця королівської сім&amp;#x27;ї вступила до Сіднейського університету в серпні 2025 року, поїхавши за кордон для отримання трирічного ступеня в галузі міжнародних відносин та політичної економії.&lt;/p&gt;
-&lt;p&gt;Принцеса Інгрід Олександра / © Associated Press&lt;/p&gt;
-&lt;p&gt;Однак після операції з пересадки легень її матері у червні палац оголосив, що вона переведеться на навчання до Університету Осло.&lt;/p&gt;
-&lt;p&gt;Кронпринцеса розпочала свій рік навчання з обміну в університеті у серпні, а тепер палац опублікував заяву про її плани на 2027 рік.&lt;/p&gt;
-&lt;p&gt;«Її Королівська Високість кронпринцеса Інгрід Олександра продовжить приділяти першорядну увагу навчанню і братиме участь у деяких офіційних заходах до повернення до Австралії для початку навчання в лютому».&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/518/tsn-2814a636/thumbs/1200x630/2b/30/f003da49616e1e16882b2e9b1926302b.jpg" type="image/jpeg" />
-      <pubDate>Wed, 30 Dec 2026 10:49:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
