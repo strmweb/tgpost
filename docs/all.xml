@@ -4,7 +4,46 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Wed, 30 Dec 2026 03:01:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:16:22 +0000</lastBuildDate>
+    <item>
+      <title>Чернігівщина:</title>
+      <link>https://t.me/kudy_letyt/140196</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/140196</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Добрянку&lt;/p&gt;
+&lt;p&gt;Київщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Катюжанку&lt;/p&gt;
+&lt;p&gt;Полтавщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Білики з Дніпропетровщини&lt;/p&gt;
+&lt;p&gt;Миколаївщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Баштанку з Херсонщини&lt;/p&gt;</description>
+      <pubDate>Wed, 30 Dec 2026 03:13:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>⚠️ Приблизна ситуація в повітряному просторі України станом на 05:12</title>
+      <link>https://t.me/StrategicaviationT/54977</link>
+      <guid isPermaLink="true">https://t.me/StrategicaviationT/54977</guid>
+      <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/lD0eFhpKBwzRaJExcfQWNiccDdcPj2ggZeJhVMpDwyIqVxb1Mom1PMVwDWP9er_yT6CpL1gTd4Z3qyYPySD3vesRO4ARncEJcJCu12KJkZgFH3S_gzfdzSU2sGeNMNp3oP0Wn1j0VWWNBO-K7RuzCqqjGsKEgXbpLAvp2niVic3-AteI-xtuQsxhnkBoFTIOYUHIfjFcd4OI84yGzCKhdWx4xzr04ZFCn4-TvRfrlXp-OFOJf6Yb64M5U4Ch5IirngEQzfbkxpa-TI1avLeT4F2iuRMlH0SzA6GUDH9ssrJO2M-WFZxtSN1DGFtO-7XvlLY0B07Cvh8bvVIstM15Uw.jpg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://cdn4.telesco.pe/file/lD0eFhpKBwzRaJExcfQWNiccDdcPj2ggZeJhVMpDwyIqVxb1Mom1PMVwDWP9er_yT6CpL1gTd4Z3qyYPySD3vesRO4ARncEJcJCu12KJkZgFH3S_gzfdzSU2sGeNMNp3oP0Wn1j0VWWNBO-K7RuzCqqjGsKEgXbpLAvp2niVic3-AteI-xtuQsxhnkBoFTIOYUHIfjFcd4OI84yGzCKhdWx4xzr04ZFCn4-TvRfrlXp-OFOJf6Yb64M5U4Ch5IirngEQzfbkxpa-TI1avLeT4F2iuRMlH0SzA6GUDH9ssrJO2M-WFZxtSN1DGFtO-7XvlLY0B07Cvh8bvVIstM15Uw.jpg" type="image/jpeg" />
+      <pubDate>Wed, 30 Dec 2026 03:12:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>Київщина:</title>
+      <link>https://t.me/kudy_letyt/140195</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/140195</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Бучу&lt;/p&gt;
+&lt;p&gt;Дніпропетровщина:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Перещепине&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Запоріжжя&lt;/p&gt;</description>
+      <pubDate>Wed, 30 Dec 2026 03:10:02 +0000</pubDate>
+    </item>
+    <item>
+      <title>Київщина:</title>
+      <link>https://t.me/kudy_letyt/140194</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/140194</guid>
+      <description>&lt;p&gt;Реактивний БпЛА курсом на Київ&lt;/p&gt;</description>
+      <pubDate>Wed, 30 Dec 2026 03:04:10 +0000</pubDate>
+    </item>
     <item>
       <title>Кривий Ріг повністю знеструмлений через російську атаку: під землею застрягли 223 шахтарі</title>
       <link>https://www.pravda.com.ua/news/2026/12/30/8070007/</link>
@@ -2798,46 +2837,6 @@
       <description>&lt;p&gt;&lt;img src="https://cdn4.telesco.pe/file/u2zG2yFII878FCUP-5ze9TBsp3Nzh-YSXGyguc8YYGHviGi2s6JHhvoTee9Xgo-KP6q0MHIIIL3g4gyRYohr4gF1lRFpSuM9om8MeDUNm8nESPGN-BA4s6XvvvFvXOdkMM6V-CKCh-ryRIe8gnB0XxJqvDTvAPZmfN92OCPKjJ-zcf1hKfnEGNQ_iE7pKWal972aqvl6xsd5IZaG31G3fUOECk_ROkxfWMxTf4gAYZj_Tj9hIHuouk0_ZEv9hc8D03U-Zex-CDSBVchqZZM8Y_sSqLv-msVIvTFOyfj_lqXI6NC8r8in6sytUX_kvFEa9g3ZjPtPE0AmDJMEM7fJhw.jpg" alt="" /&gt;&lt;/p&gt;</description>
       <enclosure url="https://cdn4.telesco.pe/file/u2zG2yFII878FCUP-5ze9TBsp3Nzh-YSXGyguc8YYGHviGi2s6JHhvoTee9Xgo-KP6q0MHIIIL3g4gyRYohr4gF1lRFpSuM9om8MeDUNm8nESPGN-BA4s6XvvvFvXOdkMM6V-CKCh-ryRIe8gnB0XxJqvDTvAPZmfN92OCPKjJ-zcf1hKfnEGNQ_iE7pKWal972aqvl6xsd5IZaG31G3fUOECk_ROkxfWMxTf4gAYZj_Tj9hIHuouk0_ZEv9hc8D03U-Zex-CDSBVchqZZM8Y_sSqLv-msVIvTFOyfj_lqXI6NC8r8in6sytUX_kvFEa9g3ZjPtPE0AmDJMEM7fJhw.jpg" type="image/jpeg" />
       <pubDate>Tue, 29 Dec 2026 20:51:45 +0000</pubDate>
-    </item>
-    <item>
-      <title>Тернопільщина:</title>
-      <link>https://t.me/kudy_letyt/140040</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/140040</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Дружбу&lt;/p&gt;
-&lt;p&gt;Хмельниччина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Наркевичі&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Стару Синяву&lt;/p&gt;</description>
-      <pubDate>Tue, 29 Dec 2026 20:49:38 +0000</pubDate>
-    </item>
-    <item>
-      <title>Тернопільщина:</title>
-      <link>https://t.me/kudy_letyt/140039</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/140039</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Хоростків&lt;/p&gt;</description>
-      <pubDate>Tue, 29 Dec 2026 20:46:10 +0000</pubDate>
-    </item>
-    <item>
-      <title>Генштаб повідомляє про понад сотню боїв на фронті з початку доби</title>
-      <link>https://www.pravda.com.ua/news/2026/12/29/8069988/</link>
-      <guid isPermaLink="true">https://www.pravda.com.ua/news/2026/12/29/8069988/</guid>
-      <description>&lt;p&gt;&lt;img src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/b/986634/3b53b202daf7c55889c2a0d2befdd9b9.jpeg?w=1200&amp;amp;q=85&amp;amp;stamp=1798576220" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Від початку доби 29 грудня на фронті зафіксували 104 бойові зіткнення.&lt;/p&gt;
-&lt;p&gt;Джерело : зведення Генштабу станом на 22:00&lt;/p&gt;
-&lt;p&gt;Дослівно : &amp;quot;Противник завдав 21 авіаційний удар, скинув 69 керованих авіабомб. Крім того, залучив для ураження 4171 дрон-камікадзе та здійснив 1528 обстрілів населених пунктів і позицій наших військ&amp;quot;.&lt;/p&gt;
-&lt;p&gt;Деталі : На Північно-Слобожанському напрямку від початку доби окупанти двічі атакували позиції українських підрозділів, на Південно-Слобожанському напрямку – 3 рази,на Лиманському – 7, на Слов&amp;#x27;янському – 8, на Костянтинівському – 12, на Покровському – 8, на Гуляйпільському – 9.&lt;/p&gt;
-&lt;p&gt;На Куп&amp;#x27;янському, Краматорському, Олександрівському, Оріхівському та Придніпровському напрямках ворог наступальних дій не проводив.&lt;/p&gt;</description>
-      <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/b/986634/3b53b202daf7c55889c2a0d2befdd9b9.jpeg?w=1200&amp;q=85&amp;stamp=1798576220" type="image/jpeg" />
-      <pubDate>Tue, 29 Dec 2026 20:46:03 +0000</pubDate>
-    </item>
-    <item>
-      <title>Вінниччина:</title>
-      <link>https://t.me/kudy_letyt/140038</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/140038</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Хмільник&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Козятин&lt;/p&gt;
-&lt;p&gt;Хмельниччина:&lt;/p&gt;
-&lt;p&gt;Реактивний БпЛА курсом на Наркевичі&lt;/p&gt;</description>
-      <pubDate>Tue, 29 Dec 2026 20:45:50 +0000</pubDate>
     </item>
   </channel>
 </rss>
