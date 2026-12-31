@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Thu, 31 Dec 2026 13:31:36 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:46:29 +0000</lastBuildDate>
+    <item>
+      <title>Чи буде сніг на Новий рік: прогноз погоди в Україні</title>
+      <link>https://tsn.ua/ukrayina/do-ukrayiny-yde-3257203.html</link>
+      <guid isPermaLink="true">https://tsn.ua/ukrayina/do-ukrayiny-yde-3257203.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/820/tsn-2814a636/thumbs/1200x630/01/df/06d8d45bd8d364013ad6d73af59cdf01.png" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Перший день 2027 року буде переважно теплим, але вітряним, а жителям заходу країни варто брати парасольки під час прогулянок.&lt;/p&gt;
+&lt;p&gt;Потепління на Новий рік / © Фото з відкритих джерел&lt;/p&gt;
+&lt;p&gt;Першого дня нового року в більшості областей України очікується тепла погода. Вдень стовпчики термометрів сягнуть +4…+10 градусів.&lt;/p&gt;
+&lt;p&gt;Про це повідомила синоптикиня Наталка Діденко вдень 31 грудня.&lt;/p&gt;
+&lt;p&gt;Найтепліше буде в Криму та на півдні Одещини. Там експертка прогнозує +7…+12 градусів. Прохолодніше зустріне Новий рік східна частина країни. Тут очікується 0…+3 градуси.&lt;/p&gt;
+&lt;p&gt;За словами Діденко, температура новорічної ночі мало відрізнятиметься від денної, тому окремо вона її не наводить.&lt;/p&gt;
+&lt;p&gt;«Я свідомо не пишу про температуру повітря у новорічну ніч, бо по-перше, нема чого шастать у комендантську годину, а по-друге, вона, температура, мало відрізнятиметься від денної», — каже синоптикиня.&lt;/p&gt;
+&lt;p&gt;1 січня опади накриють західні області, Карпати та прилеглі райони. Там пройдуть дощі, а в горах — із мокрим снігом. Увечері в п’ятницю дощова зона дійде до Житомирщини, Вінниччини та Київщини.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/820/tsn-2814a636/thumbs/1200x630/01/df/06d8d45bd8d364013ad6d73af59cdf01.png" type="image/jpeg" />
+      <pubDate>Thu, 31 Dec 2026 13:36:00 +0000</pubDate>
+    </item>
     <item>
       <title>Сутички в Петропавлівській Борщагівці: суд визначив заставу псевдомедикині Молодій</title>
       <link>https://www.pravda.com.ua/news/2026/12/31/8070246/</link>
@@ -4486,13 +4502,6 @@
       <guid isPermaLink="true">https://t.me/kudy_letyt/140410</guid>
       <description>&lt;p&gt;Реактивний БпЛА курсом на Вереси&lt;/p&gt;</description>
       <pubDate>Wed, 30 Dec 2026 16:31:23 +0000</pubDate>
-    </item>
-    <item>
-      <title>Житомир:</title>
-      <link>https://t.me/kudy_letyt/140409</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/140409</guid>
-      <description>&lt;p&gt;Реактивний БпЛА курсом на Гадзинку&lt;/p&gt;</description>
-      <pubDate>Wed, 30 Dec 2026 16:30:59 +0000</pubDate>
     </item>
   </channel>
 </rss>
