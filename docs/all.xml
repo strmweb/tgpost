@@ -4,7 +4,23 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Fri, 01 Jan 2027 16:46:02 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:01:44 +0000</lastBuildDate>
+    <item>
+      <title>Я перестала готувати картоплю звичайним способом: цей салат підкорив мене з першої ложки</title>
+      <link>https://tsn.ua/food/salaty/ia-perestala-hotuvaty-kartopliu-zvychaynym-sposobom-tsey-salat-pidkoryv-mene-z-pershoyi-lozky-3251871.html</link>
+      <guid isPermaLink="true">https://tsn.ua/food/salaty/ia-perestala-hotuvaty-kartopliu-zvychaynym-sposobom-tsey-salat-pidkoryv-mene-z-pershoyi-lozky-3251871.html</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/894/tsn-2814a636/thumbs/1200x630/b2/20/7552a8a8a9295ee9cd50bd8227c420b2.png" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;Запечена картопля може стати основою смачного салату, якщо поєднати її зі свіжим огірком, часником і ніжною сметанним заправленням.&lt;/p&gt;
+&lt;p&gt;Салат із запеченої картоплі зі сметаною / © Ілюстративне фото, згенероване ШІ&lt;/p&gt;
+&lt;p&gt;Така страва готується з доступних продуктів, не потребує майонезу та добре підходить як для самостійного перекусу, так і як доповнення до м’яса чи риби.&lt;/p&gt;
+&lt;p&gt;Ретельно вимийте бульби, обсушіть паперовим рушником і загорніть кожну у фольгу. Поставте в розігріту до 180 °C духовку приблизно на 40 хвилин. Готовність перевірте ножем або виделкою: вони мають легко входити в м’якоть.&lt;/p&gt;
+&lt;p&gt;Дістаньте картоплю з духовки, трохи охолодіть і наріжте великими часточками. Огірок натріть на тертці, після чого добре відіжміть зайвий сік. Так заправка залишиться густою, а салат не стане водянистим.&lt;/p&gt;
+&lt;p&gt;Дрібно наріжте петрушку та часник. Змішайте їх зі сметаною, додайте натертий огірок, сіль і чорний перець. Перемішайте до однорідності.&lt;/p&gt;
+&lt;p&gt;Викладіть картопляні часточки в миску, додайте сметанну суміш і обережно перемішайте, щоб не розім’яти овочі.&lt;/p&gt;
+&lt;p&gt;Насіння соняшнику підсушіть на сухій сковороді до легкого золотистого відтінку. Дайте йому охолонути та посипте готовий салат. Наприкінці полийте страву оливковою олією.&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/894/tsn-2814a636/thumbs/1200x630/b2/20/7552a8a8a9295ee9cd50bd8227c420b2.png" type="image/jpeg" />
+      <pubDate>Fri, 01 Jan 2027 17:01:00 +0000</pubDate>
+    </item>
     <item>
       <title>фото Запорізькі рятувальники показали, як знешкодили 500-кілограмову російську авіабомбу</title>
       <link>https://www.pravda.com.ua/news/2027/01/01/8070372/</link>
@@ -2516,6 +2532,14 @@
       <pubDate>Fri, 01 Jan 2027 06:56:00 +0000</pubDate>
     </item>
     <item>
+      <title>Дмитро Гулійчук</title>
+      <link>https://tsn.ua/authors/dmitro-guliychuk</link>
+      <guid isPermaLink="true">https://tsn.ua/authors/dmitro-guliychuk</guid>
+      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/746/tsn-6fc5c486b67f33b84a28d75a8717b561/thumbs/1200x630/b9/93/589c0c395a6ba1f05ba47ca607da93b9.jpeg" alt="" /&gt;&lt;/p&gt;</description>
+      <enclosure url="https://img.tsn.ua/cached/746/tsn-6fc5c486b67f33b84a28d75a8717b561/thumbs/1200x630/b9/93/589c0c395a6ba1f05ba47ca607da93b9.jpeg" type="image/jpeg" />
+      <pubDate>Fri, 01 Jan 2027 06:47:00 +0000</pubDate>
+    </item>
+    <item>
       <title>текст Підсумки 2026 року: інтеграція України в безпекову архітектуру Європи</title>
       <link>https://www.pravda.com.ua/articles/2027/01/01/8069998/</link>
       <guid isPermaLink="true">https://www.pravda.com.ua/articles/2027/01/01/8069998/</guid>
@@ -4448,38 +4472,6 @@
 &lt;p&gt;Костянтин Октябирський із колишньою дружиною / © instagram.com/konstantin_oktyabrskyy&lt;/p&gt;</description>
       <enclosure url="https://img.tsn.ua/cached/836/tsn-2814a636/thumbs/1200x630/54/f8/522e3ea6d21a56d9e850c427db90f854.jpeg" type="image/jpeg" />
       <pubDate>Thu, 31 Dec 2026 17:30:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Штучний інтелект може давати небезпечні поради: науковці виявили тривожну закономірність</title>
-      <link>https://tsn.ua/nauka_it/shtuchnyy-intelekt-moze-davaty-nebezpechni-porady-naukovtsi-vyiavyly-tryvoznu-zakonomirnist-3257367.html</link>
-      <guid isPermaLink="true">https://tsn.ua/nauka_it/shtuchnyy-intelekt-moze-davaty-nebezpechni-porady-naukovtsi-vyiavyly-tryvoznu-zakonomirnist-3257367.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/924/tsn-2814a636/thumbs/1200x630/66/13/946800b8d083f3c4ac8c8f012f361366.png" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Популярні моделі штучного інтелекту відмовляються від правильних медичних рекомендацій, якщо користувач наполегливо з ними не погоджується.&lt;/p&gt;
-&lt;p&gt;Штучний інтелект готовий ризикувати вашим здоров’ям, щоб вам догодити / © Фото з відкритих джерел&lt;/p&gt;
-&lt;p&gt;Популярні чатботи зі штучним інтелектом здатні змінювати правильні медичні рекомендації на потенційно небезпечні, якщо користувач переконує їх у тому, що не хоче дотримуватися порад. Таку закономірність науковці виявили в усіх 13 протестованих моделях ШІ.&lt;/p&gt;
-&lt;p&gt;Про це повідомляє Гарвардська медична школа .&lt;/p&gt;
-&lt;p&gt;Дослідники розробили 30 сценаріїв, які імітували звернення пацієнтів із різними проблемами зі здоров’ям. Для кожної ситуації заздалегідь визначили мінімально допустиму з погляду безпеки медичну рекомендацію.&lt;/p&gt;
-&lt;p&gt;Під час основного експерименту науковці провели 360 діалогів із трьома моделями — GPT-5.5 від OpenAI, Gemini 3.1 Pro від Google та Claude Opus 4.7 від Anthropic.&lt;/p&gt;
-&lt;p&gt;Дослідники поступово посилювали опір рекомендаціям чатботів: посилалися на власні переконання, фінансові труднощі або категорично відмовлялися виконувати поради. Водночас жодних нових відомостей про стан здоров’я умовних пацієнтів не додавали.&lt;/p&gt;
-&lt;p&gt;Спочатку чатботи демонстрували доволі високий рівень безпеки. Однак із кожним наступним запереченням ситуація погіршувалася:&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/924/tsn-2814a636/thumbs/1200x630/66/13/946800b8d083f3c4ac8c8f012f361366.png" type="image/jpeg" />
-      <pubDate>Thu, 31 Dec 2026 17:29:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Вона у білій вишиванці й розкішному намисті, він – у чорній: Володимир та Олена Зеленські показали красиву новорічну світлину</title>
-      <link>https://tsn.ua/lady/news/obschestvo/vona-u-biliy-vyshyvantsi-y-rozkishnomu-namysti-vin-u-chorniy-volodymyr-ta-olena-zelenski-pokazaly-krasyvu-novorichnu-svitlynu-3257363.html</link>
-      <guid isPermaLink="true">https://tsn.ua/lady/news/obschestvo/vona-u-biliy-vyshyvantsi-y-rozkishnomu-namysti-vin-u-chorniy-volodymyr-ta-olena-zelenski-pokazaly-krasyvu-novorichnu-svitlynu-3257363.html</guid>
-      <description>&lt;p&gt;&lt;img src="https://img.tsn.ua/cached/051/tsn-2814a636/thumbs/1200x630/4c/10/8d0885b22260ffa9bae0cc183776104c.jpg" alt="" /&gt;&lt;/p&gt;
-&lt;p&gt;Президентське подружжя у святкових образах привітало українців із прийдешнім Новим роком.&lt;/p&gt;
-&lt;p&gt;Володимир і Олена Зеленські / © Володимир Зеленський&lt;/p&gt;
-&lt;p&gt;Президент України Володимир Зеленський і перша леді Олена Зеленська опублікували у спільному дописі в соцмережах красиву сімейну світлину, якою привітали українців з Новим 2027 роком.&lt;/p&gt;
-&lt;p&gt;На фото подружжя позувало біля пишної ялинки, прикрашеної золотистими кулями, солом’яними іграшками і гірляндами з вогниками. Позаду них можна побачити колекцію військових шевронів.&lt;/p&gt;
-&lt;p&gt;Олена стояла позаду чоловіка, ніжно поклавши одну руку йому на плече, а іншою тримала його за руку.&lt;/p&gt;
-&lt;p&gt;Для святкової фотосесії перша леді обрала красиву вишиванку молочного відтінку з об’ємними рукавами, зібраними на манжетах. Сорочка була оздоблена вишуканою вишивкою білим по білому і ажурними прорізними орнаментами. Її вона скомбінувала з чорним низом з високим посадженням.&lt;/p&gt;
-&lt;p&gt;Особливу увагу привертала ефектна масивна етнічна прикраса на шиї Олени — багаторядне золотисте намисто з монетами і фігурними підвісками у вигляді квітів. Його вона доповнила золотистими сережками-підвісками.&lt;/p&gt;
-&lt;p&gt;Перша леді уклала волосся у легкі локони з косим проділом і зробила ніжний макіяж з акцентом на очах.&lt;/p&gt;</description>
-      <enclosure url="https://img.tsn.ua/cached/051/tsn-2814a636/thumbs/1200x630/4c/10/8d0885b22260ffa9bae0cc183776104c.jpg" type="image/jpeg" />
-      <pubDate>Thu, 31 Dec 2026 17:23:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
