@@ -4,7 +4,24 @@
     <title>Сводная RSS-лента</title>
     <link>https://strmweb.github.io/tgpost/all.xml</link>
     <description>Объединённая лента новостей из всех добавленных сайтов и Telegram-каналов (за последние 24 часа)</description>
-    <lastBuildDate>Fri, 01 Jan 2027 22:16:59 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:31:19 +0000</lastBuildDate>
+    <item>
+      <title>Чернігівщина:</title>
+      <link>https://t.me/kudy_letyt/140508</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/140508</guid>
+      <description>&lt;p&gt;4х БпЛА курсом на Батурин&lt;/p&gt;
+&lt;p&gt;Реактивний БпЛА курсом на Гончарівське&lt;/p&gt;
+&lt;p&gt;Запорізька область:&lt;/p&gt;
+&lt;p&gt;2х Реактивні БпЛА курсом на Запоріжжя&lt;/p&gt;</description>
+      <pubDate>Fri, 01 Jan 2027 22:27:10 +0000</pubDate>
+    </item>
+    <item>
+      <title>2х 💣</title>
+      <link>https://t.me/kudy_letyt/140507</link>
+      <guid isPermaLink="true">https://t.me/kudy_letyt/140507</guid>
+      <description>&lt;p&gt;КАБи в бік Комишувахи (Запорізька область)&lt;/p&gt;</description>
+      <pubDate>Fri, 01 Jan 2027 22:16:26 +0000</pubDate>
+    </item>
     <item>
       <title>💣 Пуски КАБ в бік Хотіні (Сумщина)</title>
       <link>https://t.me/kudy_letyt/140506</link>
@@ -4321,21 +4338,6 @@
       <guid isPermaLink="true">https://t.me/exilenova_plus/36629</guid>
       <description>&lt;p&gt;🥲&lt;/p&gt;</description>
       <pubDate>Thu, 31 Dec 2026 22:49:33 +0000</pubDate>
-    </item>
-    <item>
-      <title>І шо, як ви?</title>
-      <link>https://t.me/exilenova_plus/36628</link>
-      <guid isPermaLink="true">https://t.me/exilenova_plus/36628</guid>
-      <description>&lt;p&gt;Пили якогось шампанського? Закусували якимось олів&amp;#x27;є?&lt;/p&gt;
-&lt;p&gt;👀&lt;/p&gt;</description>
-      <pubDate>Thu, 31 Dec 2026 22:48:22 +0000</pubDate>
-    </item>
-    <item>
-      <title>Скажіть, як ви напилися так за пів години?</title>
-      <link>https://t.me/kudy_letyt/140440</link>
-      <guid isPermaLink="true">https://t.me/kudy_letyt/140440</guid>
-      <description>&lt;p&gt;Такі вже привітання скидаєте)&lt;/p&gt;</description>
-      <pubDate>Thu, 31 Dec 2026 22:38:06 +0000</pubDate>
     </item>
   </channel>
 </rss>
